@@ -1,12 +1,20 @@
 // Builds the RateMy site: index.html, docs/index.html and one docs page per product.
 // Run:  node build.mjs
 // To mark a product as published, set its `repo` to the GitHub URL below and rebuild.
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const PROFILE = 'https://github.com/gsuttie';
+
+// A short fingerprint of the stylesheet and script, added to their URLs so browsers
+// fetch the new files after a change instead of showing a cached copy.
+const VER = createHash('sha1')
+  .update(readFileSync(join(here, 'assets', 'site.css')))
+  .update(readFileSync(join(here, 'assets', 'site.js')))
+  .digest('hex').slice(0, 8);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -400,7 +408,7 @@ const head = (title, desc, root) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${root}assets/site.css">
+<link rel="stylesheet" href="${root}assets/site.css?v=${VER}">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -434,7 +442,7 @@ const footer = (root) => `
     </nav>
   </div>
 </footer>
-<script src="${root}assets/site.js"></script>
+<script src="${root}assets/site.js?v=${VER}"></script>
 </body>
 </html>
 `;
