@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateMyAzureDR docs | RateMy</title>
+<meta name="description" content="Read the disaster recovery setup of your Azure subscriptions, grade each one A to F, and see exactly which change lifts the grade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=8ab9a80b">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="../index.html" aria-label="RateMy home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>RateMy
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#top-ten">Top ten</a>
+      <a href="../index.html#free">Free to use</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <a class="btn" href="https://github.com/gsuttie"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="site-logo" href="https://gregorsuttie.github.io/" aria-label="Azure Greg, Gregor Suttie's site"><img src="../assets/azuregreg.png" alt="Azure Greg" width="217" height="224"></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="doc-hero on-dark">
+  <div class="wrap doc-hero__in">
+    <div class="doc-hero__copy">
+      <p class="crumb"><a href="index.html">Docs</a> / RateMyAzureDR</p>
+      <h1 class="display">Rate<span>My</span><wbr>Azure<wbr>DR</h1>
+      <p class="lede">Read the disaster recovery setup of your Azure subscriptions, grade each one A to F, and see exactly which change lifts the grade.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="https://github.com/gsuttie/RateMyAzureDR"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+        <a class="btn btn--outline-light" href="#run">Run it</a>
+      </div>
+    </div>
+    <ol class="ladder" aria-hidden="true">
+      <li class="band--a"><span>90 to 100</span><b>A</b></li><li class="band--b"><span>75 to 89</span><b>B</b></li><li class="band--c"><span>60 to 74</span><b>C</b></li><li class="band--d"><span>45 to 59</span><b>D</b></li><li class="band--e"><span>30 to 44</span><b>E</b></li><li class="band--f"><span>0 to 29</span><b>F</b></li>
+    </ol>
+  </div>
+</div>
+
+<div class="wrap doc">
+  <aside class="doc__side">
+    <nav aria-label="On this page">
+      <h2>On this page</h2>
+      <ul><li><a href="#what">What it does</a></li><li><a href="#how">How it works</a></li><li><a href="#scoring">Scoring model</a></li><li><a href="#run">Run it</a></li><li><a href="#access">Access it needs</a></li><li><a href="#reads">What it reads</a></li><li><a href="#more-0">How empty and unknown settings are scored</a></li><li><a href="#more-1">Know the limits</a></li><li><a href="#get">Get it</a></li></ul>
+    </nav>
+    <nav aria-label="All tools">
+      <h2>All tools</h2>
+      <ul><li><a href="ratemywaf.html">RateMyWAF</a></li><li><a href="ratemyazurefirewall.html">RateMyAzureFirewall</a></li><li><a href="ratemyazuresql.html">RateMyAzureSQL</a></li><li><a href="ratemyazurebackups.html">RateMyAzureBackups</a></li><li><a href="ratemyazuredr.html" aria-current="page">RateMyAzureDR</a></li><li><a href="ratemykeyvault.html">RateMyKeyVault</a></li><li><a href="ratemyazuresubscriptions.html">RateMyAzureSubscriptions</a></li><li><a href="ratemygithubenterprise.html">RateMyGitHubEnterprise</a></li></ul>
+    </nav>
+  </aside>
+
+  <article class="doc__body">
+    <section>
+      <h2 id="what">What it does</h2>
+      <p>RateMyAzureDR is a read-only Blazor Server app. It reads how the Azure subscriptions you choose would cope with losing a region, scores each one out of 100, and turns the score into a grade from A to F.</p>
+      <p>The categories are weighted by what hurts most in a regional outage: whether the compute and the data can come up somewhere else, whether one zone failure takes the workload down, whether backups can be restored elsewhere, and whether failover has ever been rehearsed.</p>
+      
+    </section>
+
+    <section>
+      <h2 id="how">How it works</h2>
+      <p>The flow is two steps.</p>
+      <ol class="steps">
+        <li><strong>Scope</strong>Pick the tenant and subscriptions. Subscriptions with workloads to assess are listed first, with counts.</li>
+        <li><strong>Grades</strong>A to F per subscription, score breakdown, findings with fixes, the workload inventory, a fix script per subscription and Word or Markdown reports.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="scoring">Scoring model</h2>
+      <p>Each subscription earns up to 100 points.  A is 90 or more, B is 75 or more, C is 60 or more, D is 45 or more, E is 30 or more, and F is anything below 30.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Category</th><th scope="col">Points</th><th scope="col">What earns it</th></tr></thead><tbody>
+        <tr><td>VM replication</td><td class="num">25</td><td>Virtual machines replicated to another region with Azure Site Recovery (pro-rated).</td></tr>
+        <tr><td>Data geo-replication</td><td class="num">25</td><td>Databases and storage accounts with a copy in a second region (pro-rated).</td></tr>
+        <tr><td>Zone resilience</td><td class="num">15</td><td>Compute and data that survive the loss of one availability zone (pro-rated).</td></tr>
+        <tr><td>Backup recoverability</td><td class="num">15</td><td>Geo-redundant vault storage 9, Cross Region Restore 6.</td></tr>
+        <tr><td>DR drills and plans</td><td class="num">10</td><td>A test failover within the last 180 days 6, a recovery plan 4.</td></tr>
+        <tr><td>Failover routing and alerts</td><td class="num">10</td><td>Front Door or Traffic Manager 5, a Service Health alert 3, healthy replication 2.</td></tr>
+      </tbody></table></div>
+      <h3>Caps</h3>
+      <p>Some gaps cannot be made up for elsewhere. When one of these is true, the grade cannot go above the letter shown. The weakest subscription sets the overall grade.</p>
+      <ul class="caps">
+        <li><span class="grade grade--sm grade--d" aria-label="At most D">D</span><span>Nothing in the subscription can fail over to another region.</span></li>
+        <li><span class="grade grade--sm grade--c" aria-label="At most C">C</span><span>Any replication in critical health.</span></li>
+        <li><span class="grade grade--sm grade--b" aria-label="At most B">B</span><span>Replication that has never completed a test failover.</span></li>
+        <li><span class="grade grade--sm grade--b" aria-label="At most B">B</span><span>Every Recovery Services vault is locally redundant.</span></li>
+      </ul>
+      <p>Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.</p>
+    </section>
+
+    <section>
+      <h2 id="run">Run it</h2>
+      <p>You need: .NET 10 SDK, the Azure CLI, and a signed-in account with Reader access to the subscriptions you want to scan.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>az login                       # optionally: az login --tenant &lt;tenant-id&gt;
+cd src/RateMyAzureDR
+dotnet run</pre></div>
+      <p>Open <code>http://localhost:5230</code>, choose what to scan, and read the grades.</p>
+      <p>No Azure access? Click <strong>Try with sample data</strong> on the home page. The whole flow then runs on a realistic built-in estate that covers every grade band, without calling Azure.</p>
+      <div class="warn" style="margin-top:1.25rem">
+        <strong>RateMyAzureDR has no login of its own.</strong>
+        Every visitor to the app uses the same Azure credential it was started with. Run it on your own workstation, or put it behind authentication you control. If you host it with no sign-in in front, anyone who can reach the URL can read everything that identity can.
+      </div>
+    </section>
+
+    <section>
+      <h2 id="access">Access it needs</h2>
+      <p>The credential the app runs with needs:</p>
+      <ul class="bullets"><li>Reader on the subscriptions.</li></ul>
+      <p>The app uses your Azure CLI sign-in by default. To run it somewhere without the Azure CLI, set <code>Azure:Credential</code> to <code>Default</code> in <code>appsettings.json</code>.</p>
+    </section>
+
+    <section>
+      <h2 id="reads">What it reads</h2>
+      <p>Everything is read through one Azure Resource Graph query and two ARM GET calls per Recovery Services vault.</p>
+      <ul class="bullets"><li>Virtual machines, scale sets, App Service plans and AKS clusters: availability zones and zone redundancy.</li><li>Azure SQL databases and managed instances, Cosmos DB, PostgreSQL and MySQL flexible servers: failover groups, geo-replicas, regions, geo-redundant backup and zone redundancy.</li><li>Storage accounts: LRS, ZRS, GRS or GZRS redundancy.</li><li>Recovery Services vaults: storage redundancy, Cross Region Restore, Site Recovery replicated items with their health and last test failover, and recovery plans.</li><li>Azure Front Door and Traffic Manager profiles.</li><li>Activity log alerts on Service Health events.</li></ul>
+      <p>RateMyAzureDR never modifies a resource. The fix scripts it generates are Azure CLI that you review, complete and run yourself.</p>
+    </section>
+
+    <section>
+      <h2 id="more-0">How empty and unknown settings are scored</h2>
+      <p>A category with nothing to assess, such as VM replication in a subscription with no virtual machines, scores full marks. A setting the scan cannot read earns half its points and never triggers a cap. A subscription with no workloads and no vaults is listed as not graded.</p>
+    </section>
+
+    <section>
+      <h2 id="more-1">Know the limits</h2>
+      <ul class="bullets"><li>Replication and redundancy show that a second copy exists, not that your recovery time and recovery point objectives are met. Only a failover drill proves that.</li><li>Virtual machine replication is read from Azure Site Recovery. Machines protected by another product, or rebuilt from code, show as not replicated.</li><li>Multi-region deployments of scale sets, App Service and AKS cannot be recognised from resource properties, so they are assessed for zone resilience only.</li><li>A replica or vault in a subscription outside the selection is not seen. Site Recovery vaults often live in another subscription, so include it in the scan.</li><li>The tool does not know which subscriptions are production. A dev or test subscription with no disaster recovery grades low; leave it out of the selection if that is intended.</li></ul>
+    </section>
+
+    <section class="getit on-dark">
+      <h2 id="get">Get it</h2>
+      <p>RateMyAzureDR is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>git clone https://github.com/gsuttie/RateMyAzureDR.git</pre></div>
+      <div class="btn-row"><a class="btn btn--light" href="https://github.com/gsuttie/RateMyAzureDR"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Open the repository</a><a class="btn btn--outline-light" href="https://github.com/gsuttie/RateMyAzureDR/blob/main/LICENSE">Read the licence</a></div>
+    </section>
+
+    <nav class="pager" aria-label="More docs">
+      <a href="ratemyazurebackups.html">Previous: RateMyAzureBackups</a>
+      <a href="ratemykeyvault.html">Next: RateMyKeyVault</a>
+    </nav>
+  </article>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>RateMy tools are free and open source under the MIT licence. Built by Gregor Suttie.</p>
+    <nav aria-label="Footer">
+      <a href="../docs/index.html">Docs</a>
+      <a href="../index.html#free">Licence</a>
+      <a href="https://github.com/gsuttie">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=8ab9a80b"></script>
+</body>
+</html>

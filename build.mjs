@@ -25,6 +25,7 @@ const icons = {
   wall: svg('<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 4v5.3M6 9.3v5.4M12 9.3v5.4M18 9.3v5.4M9 14.7V20M15 14.7V20"/>'),
   database: svg('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
   backup: svg('<path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 18v-5h5"/><path d="M12 8v4l3 2"/>'),
+  globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.400-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.500 5.600 12 3z"/>'),
   key: svg('<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>'),
   layers: svg('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5M3 17l9 5 9-5"/>'),
   branch: svg('<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3-12 6"/>'),
@@ -234,6 +235,54 @@ const products = [
     ],
   },
   {
+    id: 'ratemyazuredr', name: ['RateMy', 'Azure|DR'], icon: 'globe', port: 5230, dir: 'RateMyAzureDR', unit: 'subscription',
+    repo: 'https://github.com/gsuttie/RateMyAzureDR',
+    tag: 'Read the disaster recovery setup of your Azure subscriptions, grade each one A to F, and see exactly which change lifts the grade.',
+    rates: ['Site Recovery replication, its health and the last failover drill', 'Geo-replicated databases and storage, and availability zones', 'Cross-region backup restore, failover routing and Service Health alerts'],
+    sample: { rows: [['a', 'Contoso Production', 100], ['b', 'Contoso Customer Portal', 78], ['d', 'Contoso Data Platform', 55], ['f', 'Contoso Legacy Apps', 0]], win: ['Give the 5 single-region data services in Contoso Data Platform a second region', 'D becomes B'] },
+    intro: [
+      'RateMyAzureDR is a read-only Blazor Server app. It reads how the Azure subscriptions you choose would cope with losing a region, scores each one out of 100, and turns the score into a grade from A to F.',
+      'The categories are weighted by what hurts most in a regional outage: whether the compute and the data can come up somewhere else, whether one zone failure takes the workload down, whether backups can be restored elsewhere, and whether failover has ever been rehearsed.',
+    ],
+    flowsTitle: null,
+    flows: [],
+    steps: [
+      ['Scope', 'Pick the tenant and subscriptions. Subscriptions with workloads to assess are listed first, with counts.'],
+      ['Grades', 'A to F per subscription, score breakdown, findings with fixes, the workload inventory, a fix script per subscription and Word or Markdown reports.'],
+    ],
+    scoring: [
+      ['VM replication', 25, 'Virtual machines replicated to another region with Azure Site Recovery (pro-rated).'],
+      ['Data geo-replication', 25, 'Databases and storage accounts with a copy in a second region (pro-rated).'],
+      ['Zone resilience', 15, 'Compute and data that survive the loss of one availability zone (pro-rated).'],
+      ['Backup recoverability', 15, 'Geo-redundant vault storage 9, Cross Region Restore 6.'],
+      ['DR drills and plans', 10, 'A test failover within the last 180 days 6, a recovery plan 4.'],
+      ['Failover routing and alerts', 10, 'Front Door or Traffic Manager 5, a Service Health alert 3, healthy replication 2.'],
+    ],
+    caps: [['d', 'Nothing in the subscription can fail over to another region.'], ['c', 'Any replication in critical health.'], ['b', 'Replication that has never completed a test failover.'], ['b', 'Every Recovery Services vault is locally redundant.']],
+    capsNote: 'The weakest subscription sets the overall grade.',
+    perms: ['Reader on the subscriptions.'],
+    reads: [
+      'Virtual machines, scale sets, App Service plans and AKS clusters: availability zones and zone redundancy.',
+      'Azure SQL databases and managed instances, Cosmos DB, PostgreSQL and MySQL flexible servers: failover groups, geo-replicas, regions, geo-redundant backup and zone redundancy.',
+      'Storage accounts: LRS, ZRS, GRS or GZRS redundancy.',
+      'Recovery Services vaults: storage redundancy, Cross Region Restore, Site Recovery replicated items with their health and last test failover, and recovery plans.',
+      'Azure Front Door and Traffic Manager profiles.',
+      'Activity log alerts on Service Health events.',
+    ],
+    readsVia: 'Everything is read through one Azure Resource Graph query and two ARM GET calls per Recovery Services vault.',
+    fixNote: 'The fix scripts it generates are Azure CLI that you review, complete and run yourself.',
+    extras: [
+      ['How empty and unknown settings are scored', ['A category with nothing to assess, such as VM replication in a subscription with no virtual machines, scores full marks. A setting the scan cannot read earns half its points and never triggers a cap. A subscription with no workloads and no vaults is listed as not graded.']],
+      ['Know the limits', [[
+        'Replication and redundancy show that a second copy exists, not that your recovery time and recovery point objectives are met. Only a failover drill proves that.',
+        'Virtual machine replication is read from Azure Site Recovery. Machines protected by another product, or rebuilt from code, show as not replicated.',
+        'Multi-region deployments of scale sets, App Service and AKS cannot be recognised from resource properties, so they are assessed for zone resilience only.',
+        'A replica or vault in a subscription outside the selection is not seen. Site Recovery vaults often live in another subscription, so include it in the scan.',
+        'The tool does not know which subscriptions are production. A dev or test subscription with no disaster recovery grades low; leave it out of the selection if that is intended.',
+      ]]],
+    ],
+  },
+  {
     id: 'ratemykeyvault', name: ['RateMy', 'Key|Vault'], icon: 'key', port: 5220, dir: 'RateMyKeyVault',
     repo: 'https://github.com/gsuttie/RateMyKeyVault',
     tag: 'Find the Azure Key Vaults in your subscriptions, pick the ones to assess, and grade each one A to F. It never reads a secret value.',
@@ -385,16 +434,16 @@ const repoLabel = (p) => (p.repo ? 'Get it on GitHub' : 'Not on GitHub yet');
 
 /* ── Top ten ──────────────────────────────────────────────────────────── */
 const topTen = [
-  ['Grade every resource from A to F', 'Each tool scans the tenant and subscriptions you pick, scores every resource out of 100 and gives it a letter you can explain in one breath.', 'All seven tools'],
-  ['Show the exact change that lifts the grade', 'Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.', 'All seven tools'],
-  ['Stop a good score hiding a serious gap', 'Hard caps hold the grade down while something critical is wrong. A WAF in detection-only mode cannot score above a C, whatever else is right.', 'All seven tools'],
-  ['Write the fix script for you', 'PowerShell or Azure CLI, generated for the resource in front of you. You review it and you run it. The tools never run it for you.', 'The six Azure tools'],
-  ['Produce reports you can hand over', 'Summary and detailed-findings reports download as Word documents. Several tools also export Markdown that pastes straight into a GitHub issue.', 'All seven tools'],
+  ['Grade every resource from A to F', 'Each tool scans the tenant and subscriptions you pick, scores every resource out of 100 and gives it a letter you can explain in one breath.', 'All eight tools'],
+  ['Show the exact change that lifts the grade', 'Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.', 'All eight tools'],
+  ['Stop a good score hiding a serious gap', 'Hard caps hold the grade down while something critical is wrong. A WAF in detection-only mode cannot score above a C, whatever else is right.', 'All eight tools'],
+  ['Write the fix script for you', 'PowerShell or Azure CLI, generated for the resource in front of you. You review it and you run it. The tools never run it for you.', 'The seven Azure tools'],
+  ['Produce reports you can hand over', 'Summary and detailed-findings reports download as Word documents. Several tools also export Markdown that pastes straight into a GitHub issue.', 'All eight tools'],
   ['Tell real attacks from false positives', 'The log step reads your firewall logs from Log Analytics and separates noise from genuine attacks, so you tune the right rules.', 'RateMyWAF and RateMyAzureFirewall'],
   ['Build a prioritised improvement plan', 'Every finding is grouped as P1, P2 or P3 with an effort estimate, filterable by area and downloadable as a Word document.', 'RateMyAzureSubscriptions'],
   ['Plan your backups and find what is unprotected', 'Pick a target backup plan and see the changes per database, or list every virtual machine that no vault protects.', 'RateMyAzureSQL and RateMyAzureBackups'],
-  ['Run on sample data with no cloud access', 'Click "Try with sample data" and the whole flow runs on a realistic built-in estate that covers every grade band.', 'All seven tools'],
-  ['Stay read-only from start to finish', 'Reader access is enough to scan. Nothing in your environment is ever modified, and RateMyKeyVault never reads a secret value.', 'All seven tools'],
+  ['Run on sample data with no cloud access', 'Click "Try with sample data" and the whole flow runs on a realistic built-in estate that covers every grade band.', 'All eight tools'],
+  ['Stay read-only from start to finish', 'Reader access is enough to scan. Nothing in your environment is ever modified, and RateMyKeyVault never reads a secret value.', 'All eight tools'],
 ];
 
 /* ── Shared page chrome ───────────────────────────────────────────────── */
@@ -475,7 +524,7 @@ const slide = (p, i) => `
         </div>
       </article>`;
 
-const home = () => `${head('RateMy: free tools that grade your Azure and GitHub setup A to F', 'Seven free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.', '')}
+const home = () => `${head('RateMy: free tools that grade your Azure and GitHub setup A to F', 'Eight free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.', '')}
 ${header('', 'home')}
 <main id="main">
 
@@ -483,9 +532,9 @@ ${header('', 'home')}
   <div class="wrap hero__in">
     <div class="hero__copy">
       <h1 class="display">What grade would your Azure get?</h1>
-      <p class="lede">Seven free, open-source tools that scan your Azure and GitHub setup, grade every resource from A to F, and show the exact change that lifts each grade.</p>
+      <p class="lede">Eight free, open-source tools that scan your Azure and GitHub setup, grade every resource from A to F, and show the exact change that lifts each grade.</p>
       <div class="btn-row">
-        <a class="btn" href="#tools">See the seven tools</a>
+        <a class="btn" href="#tools">See the eight tools</a>
         <a class="btn btn--ghost" href="#free">Get them free on GitHub</a>
       </div>
       <ul class="hero__facts">
@@ -515,11 +564,11 @@ ${header('', 'home')}
   </div>
 </section>
 
-<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The seven RateMy tools">
+<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The eight RateMy tools">
   <div class="wrap">
     <div class="section__head">
       <div>
-        <h2 class="display">Seven tools. All free.</h2>
+        <h2 class="display">Eight tools. All free.</h2>
         <p class="lede" style="margin-top:1rem">Each one is a small web app you run yourself. Point it at a tenant, read the grades, fix what matters.</p>
       </div>
     </div>
@@ -649,7 +698,7 @@ ${header('../', 'docs')}
 
     <section>
       <h2 id="how">How it works</h2>
-      <p>${p.flows.length && p.id !== 'ratemyazuresubscriptions' ? 'Each flow is three steps.' : 'The flow is three steps.'}</p>
+      <p>${p.flows.length && p.id !== 'ratemyazuresubscriptions' ? 'Each flow is' : 'The flow is'} ${['no', 'one', 'two', 'three', 'four'][p.steps.length]} steps.</p>
       <ol class="steps">
         ${p.steps.map(([a, b]) => `<li><strong>${esc(a)}</strong>${esc(b)}</li>`).join('\n        ')}
       </ol>
@@ -657,7 +706,7 @@ ${header('../', 'docs')}
 
     <section>
       <h2 id="scoring">Scoring model</h2>
-      <p>${numeric ? `Each ${p.id === 'ratemyazuresql' ? 'database' : p.id === 'ratemygithubenterprise' ? 'organization' : 'resource'} earns up to 100 points${p.id === 'ratemyazuresql' ? ', 50 for security and 50 for backups' : ''}. ` : ''}${esc(p.scoringNote || '')} ${BANDS}</p>
+      <p>${numeric ? `Each ${p.unit ? p.unit : p.id === 'ratemyazuresql' ? 'database' : p.id === 'ratemygithubenterprise' ? 'organization' : 'resource'} earns up to 100 points${p.id === 'ratemyazuresql' ? ', 50 for security and 50 for backups' : ''}. ` : ''}${esc(p.scoringNote || '')} ${BANDS}</p>
       <div class="table-scroll"><table class="tbl"><thead><tr>${cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>
         ${p.scoring.map((r) => `<tr><td>${esc(r[0])}</td><td${numeric ? ' class="num"' : ''}>${esc(r[1])}</td><td>${esc(r[2])}</td></tr>`).join('\n        ')}
       </tbody></table></div>
@@ -727,7 +776,7 @@ ${header('../', 'docs')}
   <div class="wrap doc-hero__in">
     <div class="doc-hero__copy">
       <h1 class="display">Docs</h1>
-      <p class="lede">What each tool does, how it scores, how to run it and where to get it. All seven work the same way: choose a scope, read the grades, act on the fixes.</p>
+      <p class="lede">What each tool does, how it scores, how to run it and where to get it. All eight work the same way: choose a scope, read the grades, act on the fixes.</p>
     </div>
     <ol class="ladder" aria-hidden="true">
       ${bandRows.map(([g, r]) => `<li class="band--${g}"><span>${r}</span><b>${g.toUpperCase()}</b></li>`).join('')}
