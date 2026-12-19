@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateMyAzureSQL docs | RateMy</title>
+<meta name="description" content="Find every Azure SQL database in a tenant and grade each one A to F on security and backups, with ready-to-review scripts for the backup changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="../index.html" aria-label="RateMy home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>RateMy
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#top-ten">Top ten</a>
+      <a href="../index.html#free">Free to use</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <a class="btn" href="https://github.com/gsuttie"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="doc-hero on-dark">
+  <div class="wrap doc-hero__in">
+    <div class="doc-hero__copy">
+      <p class="crumb"><a href="index.html">Docs</a> / RateMyAzureSQL</p>
+      <h1 class="display">Rate<span>My</span><wbr>Azure<wbr>SQL</h1>
+      <p class="lede">Find every Azure SQL database in a tenant and grade each one A to F on security and backups, with ready-to-review scripts for the backup changes.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="https://github.com/gsuttie/RateMyAzureSQLSetup"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+        <a class="btn btn--outline-light" href="#run">Run it</a>
+      </div>
+    </div>
+    <ol class="ladder" aria-hidden="true">
+      <li class="band--a"><span>90 to 100</span><b>A</b></li><li class="band--b"><span>75 to 89</span><b>B</b></li><li class="band--c"><span>60 to 74</span><b>C</b></li><li class="band--d"><span>45 to 59</span><b>D</b></li><li class="band--e"><span>30 to 44</span><b>E</b></li><li class="band--f"><span>0 to 29</span><b>F</b></li>
+    </ol>
+  </div>
+</div>
+
+<div class="wrap doc">
+  <aside class="doc__side">
+    <nav aria-label="On this page">
+      <h2>On this page</h2>
+      <ul><li><a href="#what">What it does</a></li><li><a href="#how">How it works</a></li><li><a href="#scoring">Scoring model</a></li><li><a href="#run">Run it</a></li><li><a href="#access">Access it needs</a></li><li><a href="#reads">What it reads</a></li><li><a href="#more-0">The Backups step</a></li><li><a href="#get">Get it</a></li></ul>
+    </nav>
+    <nav aria-label="All tools">
+      <h2>All tools</h2>
+      <ul><li><a href="ratemywaf.html">RateMyWAF</a></li><li><a href="ratemyazurefirewall.html">RateMyAzureFirewall</a></li><li><a href="ratemyazuresql.html" aria-current="page">RateMyAzureSQL</a></li><li><a href="ratemyazurebackups.html">RateMyAzureBackups</a></li><li><a href="ratemykeyvault.html">RateMyKeyVault</a></li><li><a href="ratemyazuresubscriptions.html">RateMyAzureSubscriptions</a></li><li><a href="ratemygithubenterprise.html">RateMyGitHubEnterprise</a></li></ul>
+    </nav>
+  </aside>
+
+  <article class="doc__body">
+    <section>
+      <h2 id="what">What it does</h2>
+      <p>RateMyAzureSQL is a read-only Blazor Server app. It finds the Azure SQL databases in the subscriptions you choose and grades each one from A to F: half the score is security, half is backups.</p>
+      <p>Its third step is a backup planner. You pick the plan you want, it shows what would change on each database, and it writes the PowerShell or Azure CLI script that gets you there.</p>
+      <h3>What it rates</h3>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Flow</th><th scope="col">What it covers</th></tr></thead><tbody>
+        <tr><td>SQL Databases</td><td>Logical servers and the databases on them, elastic pools included. Server settings such as public access, firewall rules, TLS, Microsoft Entra admin, Defender for SQL, auditing and the encryption key count for every database on the server.</td></tr>
+        <tr><td>Managed Instances</td><td>SQL Managed Instances and their databases: public data endpoint, TLS, Entra admin, Defender, instance-level backup storage redundancy, zone redundancy and instance failover groups.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section>
+      <h2 id="how">How it works</h2>
+      <p>Each flow is three steps.</p>
+      <ol class="steps">
+        <li><strong>Scope</strong>Pick the tenant and subscriptions. Only subscriptions that contain that product are highlighted.</li>
+        <li><strong>Grades</strong>A to F per database, findings with fixes, the server inventory and Word reports.</li>
+        <li><strong>Backups</strong>Pick a target backup plan, see the changes per database, generate the script, and list the long-term backups that actually exist.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="scoring">Scoring model</h2>
+      <p>Each database earns up to 100 points, 50 for security and 50 for backups.  A is 90 or more, B is 75 or more, C is 60 or more, D is 45 or more, E is 30 or more, and F is anything below 30.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Category</th><th scope="col">Points</th><th scope="col">What earns it</th></tr></thead><tbody>
+        <tr><td>Security: network exposure</td><td class="num">15</td><td>Public access disabled 15. A public endpoint with narrow firewall rules 8. A rule covering the whole internet 0.</td></tr>
+        <tr><td>Security: identity and access</td><td class="num">10</td><td>Microsoft Entra admin 5, Entra-only authentication 5.</td></tr>
+        <tr><td>Security: threat protection and auditing</td><td class="num">15</td><td>Defender for SQL 6, vulnerability assessment 3, auditing 6.</td></tr>
+        <tr><td>Security: encryption</td><td class="num">10</td><td>Transparent data encryption 7, minimum TLS 1.2 3.</td></tr>
+        <tr><td>Backups: point-in-time restore</td><td class="num">15</td><td>35 days 15, 28 days 13, 14 days 11, 7 days 8, less pro-rated.</td></tr>
+        <tr><td>Backups: long-term retention</td><td class="num">15</td><td>Weekly 5, monthly 5, yearly 5.</td></tr>
+        <tr><td>Backups: storage redundancy</td><td class="num">10</td><td>Geo or geo-zone 10, zone 5, local 0.</td></tr>
+        <tr><td>Backups: geo and zone resilience</td><td class="num">10</td><td>Failover group 6 (geo-replica without a group 4), zone redundant 4.</td></tr>
+      </tbody></table></div>
+      <h3>Caps</h3>
+      <p>Some gaps cannot be made up for elsewhere. When one of these is true, the grade cannot go above the letter shown.</p>
+      <ul class="caps">
+        <li><span class="grade grade--sm grade--d" aria-label="At most D">D</span><span>Open to the whole internet through a 0.0.0.0 to 255.255.255.255 firewall rule.</span></li>
+        <li><span class="grade grade--sm grade--d" aria-label="At most D">D</span><span>Transparent data encryption off.</span></li>
+        <li><span class="grade grade--sm grade--c" aria-label="At most C">C</span><span>Locally redundant backup storage.</span></li>
+        <li><span class="grade grade--sm grade--b" aria-label="At most B">B</span><span>No long-term retention, no Defender for SQL, or no Microsoft Entra admin.</span></li>
+      </ul>
+      <p>Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.</p>
+    </section>
+
+    <section>
+      <h2 id="run">Run it</h2>
+      <p>You need: .NET 10 SDK, the Azure CLI, and a signed-in account with Reader access to the subscriptions you want to scan.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>az login                       # optionally: az login --tenant &lt;tenant-id&gt;
+cd src/RateMyAzureSql
+dotnet run</pre></div>
+      <p>Open <code>http://localhost:5221</code>, choose what to scan, and read the grades.</p>
+      <p>No Azure access? Click <strong>Try with sample data</strong> on the home page. The whole flow then runs on a realistic built-in estate that covers every grade band, without calling Azure.</p>
+      <div class="warn" style="margin-top:1.25rem">
+        <strong>RateMyAzureSQL has no login of its own.</strong>
+        Every visitor to the app uses the same Azure credential it was started with. Run it on your own workstation, or put it behind authentication you control. If you host it with no sign-in in front, anyone who can reach the URL can read everything that identity can.
+      </div>
+    </section>
+
+    <section>
+      <h2 id="access">Access it needs</h2>
+      <p>The credential the app runs with needs:</p>
+      <ul class="bullets"><li>Reader on the subscriptions. If a setting cannot be read, the scan says so and awards partial points for it rather than failing.</li></ul>
+      <p>The app uses your Azure CLI sign-in by default. To run it somewhere without the Azure CLI, set <code>Azure:Credential</code> to <code>Default</code> in <code>appsettings.json</code>.</p>
+    </section>
+
+    <section>
+      <h2 id="reads">What it reads</h2>
+      <p>Everything is read through Azure Resource Graph and ARM GET calls.</p>
+      <ul class="bullets"><li>Logical servers and managed instances: public network access, private endpoints, minimum TLS version, firewall rules, Entra admin, Defender for SQL, vulnerability assessment, auditing, encryption protector and failover groups.</li><li>Databases: tier and SKU, elastic pool, zone redundancy, backup storage redundancy, point-in-time retention, long-term retention policy, transparent data encryption and geo-replication links.</li><li>On demand in the Backups step, the long-term retention backups that exist for a database.</li></ul>
+      <p>RateMyAzureSQL never modifies a resource. The scripts it generates are PowerShell or Azure CLI that you review and run yourself.</p>
+    </section>
+
+    <section>
+      <h2 id="more-0">The Backups step</h2>
+      <p>The third step answers one question: what should my backups look like, and what do I run to get there?</p>
+      <ul class="bullets"><li>Three presets, Baseline, Recommended and Compliance, or set every value yourself.</li><li>Every rated database shows its current restore window, long-term retention, storage redundancy and backup score, plus the exact changes the plan would make.</li><li>Generate a PowerShell (Az.Sql) or Azure CLI script per server, with each option toggleable. Copy or download it, review it, run it yourself.</li><li>"List the backups that exist" reads the long-term backups Azure actually holds, so a policy configured yesterday is not mistaken for years of restore points.</li><li>Cost notes explain what each choice does to the bill.</li></ul>
+    </section>
+
+    <section class="getit on-dark">
+      <h2 id="get">Get it</h2>
+      <p>RateMyAzureSQL is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>git clone https://github.com/gsuttie/RateMyAzureSQLSetup.git</pre></div>
+      <div class="btn-row"><a class="btn btn--light" href="https://github.com/gsuttie/RateMyAzureSQLSetup"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Open the repository</a><a class="btn btn--outline-light" href="https://github.com/gsuttie/RateMyAzureSQLSetup/blob/main/LICENSE">Read the licence</a></div>
+    </section>
+
+    <nav class="pager" aria-label="More docs">
+      <a href="ratemyazurefirewall.html">Previous: RateMyAzureFirewall</a>
+      <a href="ratemyazurebackups.html">Next: RateMyAzureBackups</a>
+    </nav>
+  </article>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>RateMy tools are free and open source under the MIT licence. Built by Gregor Suttie.</p>
+    <nav aria-label="Footer">
+      <a href="../docs/index.html">Docs</a>
+      <a href="../index.html#free">Licence</a>
+      <a href="https://github.com/gsuttie">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

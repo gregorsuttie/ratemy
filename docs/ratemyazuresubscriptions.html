@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateMyAzureSubscriptions docs | RateMy</title>
+<meta name="description" content="Audit an Azure environment against Microsoft’s best practices, grade six areas A to F, and turn every finding into a prioritised improvement plan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="../index.html" aria-label="RateMy home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>RateMy
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#top-ten">Top ten</a>
+      <a href="../index.html#free">Free to use</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <a class="btn" href="https://github.com/gsuttie"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="doc-hero on-dark">
+  <div class="wrap doc-hero__in">
+    <div class="doc-hero__copy">
+      <p class="crumb"><a href="index.html">Docs</a> / RateMyAzureSubscriptions</p>
+      <h1 class="display">Rate<span>My</span><wbr>Azure<wbr>Subscriptions</h1>
+      <p class="lede">Audit an Azure environment against Microsoft’s best practices, grade six areas A to F, and turn every finding into a prioritised improvement plan.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="https://github.com/gsuttie/ratemyAzureSubscriptions"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+        <a class="btn btn--outline-light" href="#run">Run it</a>
+      </div>
+    </div>
+    <ol class="ladder" aria-hidden="true">
+      <li class="band--a"><span>90 to 100</span><b>A</b></li><li class="band--b"><span>75 to 89</span><b>B</b></li><li class="band--c"><span>60 to 74</span><b>C</b></li><li class="band--d"><span>45 to 59</span><b>D</b></li><li class="band--e"><span>30 to 44</span><b>E</b></li><li class="band--f"><span>0 to 29</span><b>F</b></li>
+    </ol>
+  </div>
+</div>
+
+<div class="wrap doc">
+  <aside class="doc__side">
+    <nav aria-label="On this page">
+      <h2>On this page</h2>
+      <ul><li><a href="#what">What it does</a></li><li><a href="#how">How it works</a></li><li><a href="#scoring">Scoring model</a></li><li><a href="#run">Run it</a></li><li><a href="#access">Access it needs</a></li><li><a href="#reads">What it reads</a></li><li><a href="#more-0">Audit one area at a time</a></li><li><a href="#more-1">What is left out</a></li><li><a href="#get">Get it</a></li></ul>
+    </nav>
+    <nav aria-label="All tools">
+      <h2>All tools</h2>
+      <ul><li><a href="ratemywaf.html">RateMyWAF</a></li><li><a href="ratemyazurefirewall.html">RateMyAzureFirewall</a></li><li><a href="ratemyazuresql.html">RateMyAzureSQL</a></li><li><a href="ratemyazurebackups.html">RateMyAzureBackups</a></li><li><a href="ratemykeyvault.html">RateMyKeyVault</a></li><li><a href="ratemyazuresubscriptions.html" aria-current="page">RateMyAzureSubscriptions</a></li><li><a href="ratemygithubenterprise.html">RateMyGitHubEnterprise</a></li></ul>
+    </nav>
+  </aside>
+
+  <article class="doc__body">
+    <section>
+      <h2 id="what">What it does</h2>
+      <p>RateMyAzureSubscriptions is a read-only Blazor Server app. It reviews the subscriptions you choose for security, governance, performance, reliability and cost, and grades six areas from A to F.</p>
+      <p>Every finding goes into a prioritised improvement plan, with recommendations based on operational impact and Microsoft guidance, that you can download as a Word document.</p>
+      <h3>The six areas it reviews</h3>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Area</th><th scope="col">What it covers</th></tr></thead><tbody>
+        <tr><td>Compute</td><td>Virtual machines, App Services and plans: sizing, configuration, availability, backup, performance and cost.</td></tr>
+        <tr><td>Networking</td><td>Virtual networks, subnets, NSGs, public IPs, private endpoints, DDoS, Bastion, Network Watcher and flow logs.</td></tr>
+        <tr><td>Security</td><td>Microsoft Defender for Cloud plans, secure score and recommendations, Azure Policy, Key Vault and SQL hardening, Activity Log export.</td></tr>
+        <tr><td>Storage</td><td>Storage accounts: access controls, network restrictions, redundancy, soft delete and versioning, lifecycle management and encryption.</td></tr>
+        <tr><td>Microsoft Entra ID</td><td>Conditional Access and MFA, legacy authentication, privileged roles, guest settings, user permissions and authentication methods.</td></tr>
+        <tr><td>Identity and Access Management</td><td>Azure RBAC assignments, Owners and privileged roles, groups versus users, custom roles, service principals, managed identities, orphaned and guest assignments.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section>
+      <h2 id="how">How it works</h2>
+      <p>The flow is three steps.</p>
+      <ol class="steps">
+        <li><strong>Scope</strong>Pick the tenant, the subscriptions and which areas to audit.</li>
+        <li><strong>Grades</strong>A to F per area with score breakdown, improvements, findings with fixes and scripts, the inventory and Word reports.</li>
+        <li><strong>Improvement plan</strong>Every finding grouped P1, P2 or P3 with effort, filterable by area and downloadable as a Word document.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="scoring">Scoring model</h2>
+      <p>Every area is scored on its own 100-point scale. The overall grade is the letter for the average of the assessed areas, and is never more than one band above the weakest area. Areas with nothing to assess are marked "not assessed" and left out. A is 90 or more, B is 75 or more, C is 60 or more, D is 45 or more, E is 30 or more, and F is anything below 30.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Area</th><th scope="col">Categories and points</th><th scope="col">Caps</th></tr></thead><tbody>
+        <tr><td>Compute</td><td>Availability 25, Backup 20, Configuration and security 25, Performance and sizing 15, Cost 15</td><td>Unmanaged disks: B at most. No VM backed up: C at most.</td></tr>
+        <tr><td>Networking</td><td>Segmentation 25, Internet exposure 25, Threat protection 15, Monitoring 15, Hygiene and cost 20</td><td>Management port open to the internet: D at most. Subnet without an NSG: B at most.</td></tr>
+        <tr><td>Security</td><td>Defender for Cloud 30, Posture 20, Policy and governance 15, Encryption and secrets 20, Logging 15</td><td>No Defender plans: C at most. Activity Log not exported: B at most.</td></tr>
+        <tr><td>Storage</td><td>Access control 30, Network security 20, Data protection 25, Lifecycle and cost 15, Encryption and configuration 10</td><td>Anonymous blob access: C at most. HTTP or TLS below 1.2: C at most.</td></tr>
+        <tr><td>Microsoft Entra ID</td><td>Conditional Access and MFA 35, Privileged access 20, External collaboration 15, User settings 15, Auth methods and risk 15</td><td>No MFA enforcement: D at most. Legacy auth not blocked: C at most.</td></tr>
+        <tr><td>IAM</td><td>Least privilege 30, Group-based access 15, Workload identities 25, Hygiene 15, Scope discipline 15</td><td>More than 5 subscription Owners: C at most. Wildcard custom role: B at most.</td></tr>
+      </tbody></table></div>
+      
+      <p>Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.</p>
+    </section>
+
+    <section>
+      <h2 id="run">Run it</h2>
+      <p>You need: .NET 10 SDK, the Azure CLI, and a signed-in account with Reader access to the subscriptions you want to scan.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>az login                       # optionally: az login --tenant &lt;tenant-id&gt;
+cd src/RateMyAzureSubscriptions
+dotnet run</pre></div>
+      <p>Open <code>http://localhost:5220</code>, choose what to scan, and read the grades.</p>
+      <p>No Azure access? Click <strong>Try with sample data</strong> on the home page. The whole flow then runs on a realistic built-in estate that covers every grade band, without calling Azure.</p>
+      <div class="warn" style="margin-top:1.25rem">
+        <strong>RateMyAzureSubscriptions has no login of its own.</strong>
+        Every visitor to the app uses the same Azure credential it was started with. Run it on your own workstation, or put it behind authentication you control. If you host it with no sign-in in front, anyone who can reach the URL can read everything that identity can.
+      </div>
+    </section>
+
+    <section>
+      <h2 id="access">Access it needs</h2>
+      <p>The credential the app runs with needs:</p>
+      <ul class="bullets"><li>Reader on the subscriptions.</li><li>For the Microsoft Entra ID area, Microsoft Graph read access. A signed-in user who holds Global Reader (or Security Reader plus Directory Readers) is enough.</li><li>Anything the credential cannot read is reported as a warning and rated as unknown for half points, rather than failing the scan.</li></ul>
+      <p>The app uses your Azure CLI sign-in by default. To run it somewhere without the Azure CLI, set <code>Azure:Credential</code> to <code>Default</code> in <code>appsettings.json</code>.</p>
+    </section>
+
+    <section>
+      <h2 id="reads">What it reads</h2>
+      <p>Everything is read through Azure Resource Graph, ARM GET calls and Microsoft Graph read calls.</p>
+      <ul class="bullets"><li>VMs, disks, App Services and plans, and Azure Backup protected items.</li><li>Virtual networks and subnets, NSGs and rules, public IPs, private endpoints, Network Watchers, flow logs, Bastion and Azure Firewall.</li><li>Storage accounts, with blob service properties and lifecycle policies.</li><li>Key Vaults, SQL servers and Log Analytics workspaces.</li><li>Defender for Cloud pricing, secure score and assessments, Azure Policy assignments and subscription diagnostic settings.</li><li>Role assignments and definitions, user-assigned identities and app registration credentials.</li><li>Entra: security defaults, Conditional Access policies, privileged directory role members, user and guest counts, and the authentication methods policy.</li></ul>
+      <p>RateMyAzureSubscriptions never modifies a resource. The fix scripts it generates are Azure CLI that you review and run yourself.</p>
+    </section>
+
+    <section>
+      <h2 id="more-0">Audit one area at a time</h2>
+      <p>Untick areas on the Scope step and audit the rest later from the Grades step. Each area’s data is merged into the same result, and the reports and improvement plan cover whatever has been audited so far.</p>
+    </section>
+
+    <section>
+      <h2 id="more-1">What is left out</h2>
+      <p>Restore tests are never reviewed. Any resource, subnet or resource group whose name contains "restore" is filtered out, and the Grades step shows the rule and how many resources it skipped. Change the words with Audit:ExcludePatterns in appsettings.json.</p>
+    </section>
+
+    <section class="getit on-dark">
+      <h2 id="get">Get it</h2>
+      <p>RateMyAzureSubscriptions is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>git clone https://github.com/gsuttie/ratemyAzureSubscriptions.git</pre></div>
+      <div class="btn-row"><a class="btn btn--light" href="https://github.com/gsuttie/ratemyAzureSubscriptions"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Open the repository</a><a class="btn btn--outline-light" href="https://github.com/gsuttie/ratemyAzureSubscriptions/blob/main/LICENSE">Read the licence</a></div>
+    </section>
+
+    <nav class="pager" aria-label="More docs">
+      <a href="ratemykeyvault.html">Previous: RateMyKeyVault</a>
+      <a href="ratemygithubenterprise.html">Next: RateMyGitHubEnterprise</a>
+    </nav>
+  </article>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>RateMy tools are free and open source under the MIT licence. Built by Gregor Suttie.</p>
+    <nav aria-label="Footer">
+      <a href="../docs/index.html">Docs</a>
+      <a href="../index.html#free">Licence</a>
+      <a href="https://github.com/gsuttie">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

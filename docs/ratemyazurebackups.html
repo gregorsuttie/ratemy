@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateMyAzureBackups docs | RateMy</title>
+<meta name="description" content="Find every backup vault in an Azure tenant, grade each one A to F, and see exactly which change lifts the grade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="../index.html" aria-label="RateMy home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>RateMy
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#top-ten">Top ten</a>
+      <a href="../index.html#free">Free to use</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <a class="btn" href="https://github.com/gsuttie"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="doc-hero on-dark">
+  <div class="wrap doc-hero__in">
+    <div class="doc-hero__copy">
+      <p class="crumb"><a href="index.html">Docs</a> / RateMyAzureBackups</p>
+      <h1 class="display">Rate<span>My</span><wbr>Azure<wbr>Backups</h1>
+      <p class="lede">Find every backup vault in an Azure tenant, grade each one A to F, and see exactly which change lifts the grade.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="https://github.com/gsuttie/RateMyAzureBackups"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+        <a class="btn btn--outline-light" href="#run">Run it</a>
+      </div>
+    </div>
+    <ol class="ladder" aria-hidden="true">
+      <li class="band--a"><span>90 to 100</span><b>A</b></li><li class="band--b"><span>75 to 89</span><b>B</b></li><li class="band--c"><span>60 to 74</span><b>C</b></li><li class="band--d"><span>45 to 59</span><b>D</b></li><li class="band--e"><span>30 to 44</span><b>E</b></li><li class="band--f"><span>0 to 29</span><b>F</b></li>
+    </ol>
+  </div>
+</div>
+
+<div class="wrap doc">
+  <aside class="doc__side">
+    <nav aria-label="On this page">
+      <h2>On this page</h2>
+      <ul><li><a href="#what">What it does</a></li><li><a href="#how">How it works</a></li><li><a href="#scoring">Scoring model</a></li><li><a href="#run">Run it</a></li><li><a href="#access">Access it needs</a></li><li><a href="#reads">What it reads</a></li><li><a href="#more-0">What the assessment covers</a></li><li><a href="#more-1">Know the limits</a></li><li><a href="#get">Get it</a></li></ul>
+    </nav>
+    <nav aria-label="All tools">
+      <h2>All tools</h2>
+      <ul><li><a href="ratemywaf.html">RateMyWAF</a></li><li><a href="ratemyazurefirewall.html">RateMyAzureFirewall</a></li><li><a href="ratemyazuresql.html">RateMyAzureSQL</a></li><li><a href="ratemyazurebackups.html" aria-current="page">RateMyAzureBackups</a></li><li><a href="ratemykeyvault.html">RateMyKeyVault</a></li><li><a href="ratemyazuresubscriptions.html">RateMyAzureSubscriptions</a></li><li><a href="ratemygithubenterprise.html">RateMyGitHubEnterprise</a></li></ul>
+    </nav>
+  </aside>
+
+  <article class="doc__body">
+    <section>
+      <h2 id="what">What it does</h2>
+      <p>RateMyAzureBackups is a read-only Blazor Server app. It finds the backup vaults in the subscriptions you choose, checks that every protected item is healthy and has a recent recovery point, and grades each vault from A to F.</p>
+      <p>It also lists every virtual machine in scope that no vault protects, and it is careful to say what it could not assess rather than claim complete coverage.</p>
+      <h3>What it rates</h3>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Flow</th><th scope="col">What it covers</th></tr></thead><tbody>
+        <tr><td>Recovery Services vaults</td><td>Azure VMs, SQL Server and SAP HANA in Azure VMs, Azure Files and MARS protected items. Every item is checked for a healthy protection state and a recent successful recovery point.</td></tr>
+        <tr><td>Backup vaults</td><td>Data Protection vaults with blob storage, managed disk, PostgreSQL, MySQL and AKS backup instances. The last backup of each instance is derived from its recent jobs.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section>
+      <h2 id="how">How it works</h2>
+      <p>Each flow is three steps.</p>
+      <ol class="steps">
+        <li><strong>Scope</strong>Pick the tenant and subscriptions. Only subscriptions that contain that vault product are highlighted.</li>
+        <li><strong>Grades</strong>A to F per vault, findings with fixes, the policy inventory and reports.</li>
+        <li><strong>Jobs</strong>Backup job analysis that separates persistent failures from transient ones, shows changes against the previous period and offers fix scripts.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="scoring">Scoring model</h2>
+      <p>Each resource earns up to 100 points.  A is 90 or more, B is 75 or more, C is 60 or more, D is 45 or more, E is 30 or more, and F is anything below 30.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Category</th><th scope="col">Points</th><th scope="col">What earns it</th></tr></thead><tbody>
+        <tr><td>Protection health</td><td class="num">30</td><td>Every protected item actively protected, none with protection stopped or in error (pro-rated).</td></tr>
+        <tr><td>Backup freshness</td><td class="num">20</td><td>A successful recovery point within the expected window for every active item: 36 hours for daily and hourly policies, 8 days for weekly.</td></tr>
+        <tr><td>Redundancy and restore</td><td class="num">20</td><td>Geo-redundant storage 12 (zone-redundant 8, locally redundant 0), Cross Region Restore 8.</td></tr>
+        <tr><td>Vault security</td><td class="num">15</td><td>Soft delete 5, immutable vault locked 5 (unlocked 3), multi-user authorization 3, public network access disabled 2.</td></tr>
+        <tr><td>Policy hygiene</td><td class="num">10</td><td>Daily or more frequent schedule 4, at least 30 days retention 3, weekly, monthly or yearly retention 3.</td></tr>
+        <tr><td>Monitoring and alerts</td><td class="num">5</td><td>Built-in Azure Monitor alerts for all job failures 3, diagnostics to Log Analytics 2.</td></tr>
+      </tbody></table></div>
+      <h3>Caps</h3>
+      <p>Some gaps cannot be made up for elsewhere. When one of these is true, the grade cannot go above the letter shown.</p>
+      <ul class="caps">
+        <li><span class="grade grade--sm grade--f" aria-label="At most F">F</span><span>Nothing protected.</span></li>
+        <li><span class="grade grade--sm grade--d" aria-label="At most D">D</span><span>Any item with protection stopped or in error.</span></li>
+        <li><span class="grade grade--sm grade--c" aria-label="At most C">C</span><span>Any last backup failed.</span></li>
+        <li><span class="grade grade--sm grade--c" aria-label="At most C">C</span><span>Soft delete disabled.</span></li>
+        <li><span class="grade grade--sm grade--b" aria-label="At most B">B</span><span>Locally redundant storage.</span></li>
+      </ul>
+      <p>Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.</p>
+    </section>
+
+    <section>
+      <h2 id="run">Run it</h2>
+      <p>You need: .NET 10 SDK, the Azure CLI, and a signed-in account with Reader access to the subscriptions you want to scan.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>az login                       # optionally: az login --tenant &lt;tenant-id&gt;
+cd src/RateMyAzureBackups
+dotnet run</pre></div>
+      <p>Open <code>http://localhost:5220</code>, choose what to scan, and read the grades.</p>
+      <p>No Azure access? Click <strong>Try with sample data</strong> on the home page. The whole flow then runs on a realistic built-in estate that covers every grade band, without calling Azure.</p>
+      <div class="warn" style="margin-top:1.25rem">
+        <strong>RateMyAzureBackups has no login of its own.</strong>
+        Every visitor to the app uses the same Azure credential it was started with. Run it on your own workstation, or put it behind authentication you control. If you host it with no sign-in in front, anyone who can reach the URL can read everything that identity can.
+      </div>
+    </section>
+
+    <section>
+      <h2 id="access">Access it needs</h2>
+      <p>The credential the app runs with needs:</p>
+      <ul class="bullets"><li>Reader on the subscriptions. Backup Reader is not required.</li><li>Access to billing data, for example Cost Management Reader, for the cost figures. If the cost query fails, the rest of the assessment still works and says so.</li></ul>
+      <p>The app uses your Azure CLI sign-in by default. To run it somewhere without the Azure CLI, set <code>Azure:Credential</code> to <code>Default</code> in <code>appsettings.json</code>.</p>
+    </section>
+
+    <section>
+      <h2 id="reads">What it reads</h2>
+      <p>Everything is read through Azure Resource Graph, ARM GET calls and the Cost Management query operation, which does not modify resources.</p>
+      <ul class="bullets"><li>Recovery Services vaults and Backup vaults: storage redundancy, Cross Region Restore, soft delete, immutability, multi-user authorization, public network access and job-failure alerts.</li><li>Protected items and backup instances: protection state, last backup status and time, source resource and policy.</li><li>Backup policies: schedule frequency, retention, instant restore snapshots and SQL log backup cadence.</li><li>Backup jobs from roughly the last month.</li><li>Diagnostic settings on every vault.</li><li>Every virtual machine in the scanned subscriptions, to list the ones no Recovery Services vault protects.</li><li>Actual Backup-category charges for the last 30 complete days, from Cost Management.</li></ul>
+      <p>RateMyAzureBackups never modifies a resource. The fix scripts it generates are PowerShell (Az.RecoveryServices and Az.DataProtection) that you review and run yourself.</p>
+    </section>
+
+    <section>
+      <h2 id="more-0">What the assessment covers</h2>
+      <ul class="bullets"><li>A resource inventory that separates missing vault protection from resources it could not assess.</li><li>Backup locations and storage: region, redundancy and Cross Region Restore.</li><li>Schedules and retention per workload policy.</li><li>Current costs, grouped by billed resource, with currencies never mixed.</li><li>Recommended policies for Development, Test, Production and Critical environments. The environment comes from tags or a manual override, never guessed from names.</li><li>Recovery requirements per resource: owner, RPO and RTO, required retention and restore-test evidence.</li></ul>
+      <p>Reports come as Word, Markdown or an HTML preview. The Markdown pastes straight into a GitHub issue.</p>
+    </section>
+
+    <section>
+      <h2 id="more-1">Know the limits</h2>
+      <p>Missing vault evidence is not proof that native, cross-scope or third-party backups are absent, and the app reports unknown coverage rather than claiming complete tenant protection. Achieved RPO, RTO and restore success still need recovery testing.</p>
+    </section>
+
+    <section class="getit on-dark">
+      <h2 id="get">Get it</h2>
+      <p>RateMyAzureBackups is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>git clone https://github.com/gsuttie/RateMyAzureBackups.git</pre></div>
+      <div class="btn-row"><a class="btn btn--light" href="https://github.com/gsuttie/RateMyAzureBackups"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Open the repository</a><a class="btn btn--outline-light" href="https://github.com/gsuttie/RateMyAzureBackups/blob/main/LICENSE">Read the licence</a></div>
+    </section>
+
+    <nav class="pager" aria-label="More docs">
+      <a href="ratemyazuresql.html">Previous: RateMyAzureSQL</a>
+      <a href="ratemykeyvault.html">Next: RateMyKeyVault</a>
+    </nav>
+  </article>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>RateMy tools are free and open source under the MIT licence. Built by Gregor Suttie.</p>
+    <nav aria-label="Footer">
+      <a href="../docs/index.html">Docs</a>
+      <a href="../index.html#free">Licence</a>
+      <a href="https://github.com/gsuttie">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
