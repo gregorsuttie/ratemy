@@ -418,6 +418,7 @@ const header = (root, current) => `
       <a href="${root}index.html#free">Free to use</a>
       <a href="${root}docs/index.html"${current === 'docs' ? ' aria-current="page"' : ''}>Docs</a>
       <a class="btn" href="${PROFILE}">${icons.github}GitHub</a>
+      <a class="site-logo" href="https://gregorsuttie.github.io/" aria-label="Azure Greg, Gregor Suttie's site"><img src="${root}assets/azuregreg.png" alt="Azure Greg" width="217" height="224"></a>
     </nav>
   </div>
 </header>`;

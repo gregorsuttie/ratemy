@@ -158,11 +158,11 @@ p code, li code, td code { background: #DEE6F4; padding: .1em .35em; border-radi
 /* ── Carousel ───────────────────────────────────────────────────────── */
 .showcase { background: var(--cobalt); color: #fff; overflow: hidden; }
 .showcase .section__head { max-width: none; grid-template-columns: 1fr auto; align-items: end; }
-.car__tabs { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .5rem; margin-bottom: 1.5rem; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent; }
+.car__tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.5rem; }
 .car__tab {
-  flex: none; padding: .55rem 1rem; border-radius: 999px;
+  flex: none; padding: .42rem .8rem; border-radius: 999px;
   border: 1.5px solid rgba(255,255,255,.35); background: transparent; color: #DCE6FF;
-  font-weight: 600; font-size: .95rem; white-space: nowrap;
+  font-weight: 600; font-size: .84rem; white-space: nowrap;
   transition: background-color .2s ease, color .2s ease;
 }
 .car__tab:hover { border-color: #fff; color: #fff; }
@@ -341,3 +341,15 @@ p code, li code, td code { background: #DEE6F4; padding: .1em .35em; border-radi
 @media (max-width: 560px) {
   .site-head { position: static; }
 }
+
+/* On phones the tool tabs sit on one swipeable row with no visible scrollbar. */
+@media (max-width: 560px) {
+  .car__tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px; margin-inline: -4px; }
+  .car__tabs::-webkit-scrollbar { display: none; }
+}
+
+/* Azure Greg logo, top right of the header. */
+.site-nav .site-logo { padding: 0; border: 0; line-height: 0; }
+.site-logo img { display: block; height: 56px; width: auto; transition: transform .15s ease; }
+.site-logo:hover img { transform: scale(1.06); }
+.site-head__in { padding-block: .45rem; }
