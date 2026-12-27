@@ -92,7 +92,7 @@ const products = [
   },
   {
     id: 'ratemyazurefirewall', name: ['RateMy', 'Azure|Firewall'], icon: 'wall', port: 5220, dir: 'RateMyAzureFirewall',
-    repo: 'https://github.com/gsuttie/RateMyAzureFirewall',
+    repo: 'https://github.com/gsuttie/ratemyAzureFirewall',
     tag: 'Find every Azure Firewall in a tenant, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Firewalls in hub virtual networks', 'Firewalls in Virtual WAN secured hubs', 'Firewall logs, sorted into legitimate traffic and real attacks'],
     sample: { rows: [['a', 'afw-hub-uksouth', 93], ['b', 'afw-hub-westeurope', 78], ['c', 'afw-vwan-hub-01', 61], ['d', 'afw-dev-classic', 47]], win: ['Set threat intelligence to Deny on afw-vwan-hub-01', 'C becomes B'] },
@@ -188,7 +188,7 @@ const products = [
   },
   {
     id: 'ratemyazuresql', name: ['RateMy', 'Azure|SQL'], icon: 'database', port: 5221, dir: 'RateMyAzureSql',
-    repo: 'https://github.com/gsuttie/RateMyAzureSQLSetup',
+    repo: 'https://github.com/gsuttie/ratemyAzureSQLSetup',
     tag: 'Find every Azure SQL database in a tenant and grade each one A to F on security and backups, with ready-to-review scripts for the backup changes.',
     rates: ['SQL Databases and their logical servers', 'SQL Managed Instances', 'Backup plans, with the script to reach them'],
     sample: { rows: [['a', 'sqldb-orders-prod', 94], ['b', 'sqldb-crm-prod', 79], ['c', 'sqlmi-finance/ledger', 66], ['e', 'sqldb-reporting-dev', 38]], win: ['Add long-term retention to sqldb-crm-prod', 'B becomes A'] },
@@ -238,7 +238,7 @@ const products = [
   },
   {
     id: 'ratemyazurebackups', name: ['RateMy', 'Azure|Backups'], icon: 'backup', port: 5220, dir: 'RateMyAzureBackups',
-    repo: 'https://github.com/gsuttie/RateMyAzureBackups',
+    repo: 'https://github.com/gsuttie/ratemyAzureBackups',
     tag: 'Find every backup vault in an Azure tenant, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Recovery Services vaults and what they protect', 'Backup vaults for blobs, disks, databases and AKS', 'Backup jobs, and every VM that no vault protects'],
     sample: { rows: [['a', 'rsv-prod-uksouth', 97], ['b', 'bv-data-prod', 82], ['d', 'rsv-shared-services', 51], ['f', 'rsv-old-migration', 0]], win: ['Resume protection on 2 stopped items in rsv-shared-services', 'D becomes B'] },
@@ -292,7 +292,7 @@ const products = [
   },
   {
     id: 'ratemyazuredr', name: ['RateMy', 'Azure|DR'], icon: 'globe', port: 5230, dir: 'RateMyAzureDR', unit: 'subscription',
-    repo: 'https://github.com/gsuttie/RateMyAzureDR',
+    repo: 'https://github.com/gsuttie/ratemyAzureDR',
     tag: 'Read the disaster recovery setup of your Azure subscriptions, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Site Recovery replication, its health and the last failover drill', 'Geo-replicated databases and storage, and availability zones', 'Cross-region backup restore, failover routing and Service Health alerts'],
     sample: { rows: [['a', 'Contoso Production', 100], ['b', 'Contoso Customer Portal', 78], ['d', 'Contoso Data Platform', 55], ['f', 'Contoso Legacy Apps', 0]], win: ['Give the 5 single-region data services in Contoso Data Platform a second region', 'D becomes B'] },
@@ -340,7 +340,7 @@ const products = [
   },
   {
     id: 'ratemykeyvault', name: ['RateMy', 'Key|Vault'], icon: 'key', port: 5220, dir: 'RateMyKeyVault',
-    repo: 'https://github.com/gsuttie/RateMyKeyVault',
+    repo: 'https://github.com/gsuttie/ratemyKeyVault',
     tag: 'Find the Azure Key Vaults in your subscriptions, pick the ones to assess, and grade each one A to F. It never reads a secret value.',
     rates: ['Access control, network exposure and data protection', 'Secrets, keys and certificates that are expired or have no expiry', 'Audit logging, with a fix script per vault'],
     sample: { rows: [['a', 'kv-contoso-prod', 100], ['b', 'kv-contoso-app', 77], ['c', 'kv-contoso-data', 62], ['f', 'kv-contoso-dev', 4]], win: ['Turn on purge protection for kv-contoso-app', 'B becomes A'] },
@@ -430,7 +430,7 @@ const products = [
   },
   {
     id: 'ratemygithubenterprise', name: ['RateMy', 'GitHub|Enterprise'], icon: 'branch', port: 5220, dir: 'RateMyGitHubEnterprise',
-    repo: 'https://github.com/gsuttie/RateMyGitHubEnterprise', github: true,
+    repo: 'https://github.com/gsuttie/ratemyGitHubEnterprise', github: true,
     tag: 'Read the organizations in a GitHub Enterprise, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Single sign-on, two-factor and owner counts', 'Branch protection, secret scanning and Dependabot', 'Which repository is missing which control'],
     sample: { rows: [['a', 'contoso-platform', 92], ['b', 'contoso-apps', 80], ['c', 'contoso-data', 63], ['d', 'contoso-labs', 49]], win: ['Require approving reviews across contoso-apps', 'B becomes A'] },
