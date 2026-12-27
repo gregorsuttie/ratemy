@@ -1,4 +1,4 @@
-// Builds the RateMy site: index.html, docs/index.html and one docs page per product.
+// Builds the ratemy site: index.html, docs/index.html and one docs page per product.
 // Run:  node build.mjs
 // To mark a product as published, set its `repo` to the GitHub URL below and rebuild.
 import { writeFileSync, mkdirSync, readFileSync } from 'node:fs';
@@ -522,8 +522,8 @@ const head = (title, desc, root) => `<!DOCTYPE html>
 const header = (root, current) => `
 <header class="site-head">
   <div class="wrap site-head__in">
-    <a class="brand" href="${root}index.html" aria-label="RateMy home">
-      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>RateMy
+    <a class="brand" href="${root}index.html" aria-label="ratemy home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>ratemy
     </a>
     <nav class="site-nav" aria-label="Main">
       <a href="${root}index.html#tools">Tools</a>
@@ -539,7 +539,7 @@ const header = (root, current) => `
 const footer = (root) => `
 <footer class="site-foot">
   <div class="wrap site-foot__in">
-    <p>RateMy tools are free and open source under the MIT licence. Built by Gregor Suttie.</p>
+    <p>ratemy tools are free and open source under the MIT licence. Built by Gregor Suttie.</p>
     <nav aria-label="Footer">
       <a href="${root}docs/index.html">Docs</a>
       <a href="${root}index.html#free">Licence</a>
@@ -580,7 +580,7 @@ const slide = (p, i) => `
         </div>
       </article>`;
 
-const home = () => `${head('RateMy: free tools that grade your Azure and GitHub setup A to F', 'Nine free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.', '')}
+const home = () => `${head('ratemy: free tools that grade your Azure and GitHub setup A to F', 'Nine free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.', '')}
 ${header('', 'home')}
 <main id="main">
 
@@ -620,7 +620,7 @@ ${header('', 'home')}
   </div>
 </section>
 
-<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The nine RateMy tools">
+<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The nine ratemy tools">
   <div class="wrap">
     <div class="section__head">
       <div>
@@ -660,7 +660,7 @@ ${header('', 'home')}
   <div class="wrap free__in">
     <div class="free__copy">
       <h2 class="display">Free for anyone to use</h2>
-      <p>Every RateMy tool is released under the MIT licence. There is nothing to buy, no account to create and no trial that runs out.</p>
+      <p>Every ratemy tool is released under the MIT licence. There is nothing to buy, no account to create and no trial that runs out.</p>
       <ul class="rights">
         <li>Use it at work, for clients or at home</li>
         <li>Copy it, change it and share your version</li>
@@ -708,7 +708,7 @@ const docPage = (p, i) => {
   const service = p.github ? 'GitHub' : 'Azure';
   const cred = p.github ? 'GitHub token' : 'Azure credential';
 
-  return `${head(`${name} docs | RateMy`, p.tag, '../')}
+  return `${head(`${name} docs | ratemy`, p.tag, '../')}
 ${header('../', 'docs')}
 <main id="main">
 <div class="doc-hero on-dark">
@@ -811,7 +811,7 @@ ${header('../', 'docs')}
     ? `<p>${esc(name)} is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
       ${codeBlock(`git clone ${p.repo}.git`)}
       <div class="btn-row"><a class="btn btn--light" href="${p.repo}">${icons.github}Open the repository</a><a class="btn btn--outline-light" href="${p.repo}/blob/main/LICENSE">Read the licence</a></div>`
-    : `<p>${esc(name)} is free and open source under the MIT licence, the same as the other RateMy tools. Its repository is not on GitHub yet. Watch the profile below for when it lands.</p>
+    : `<p>${esc(name)} is free and open source under the MIT licence, the same as the other ratemy tools. Its repository is not on GitHub yet. Watch the profile below for when it lands.</p>
       <div class="btn-row"><a class="btn btn--light" href="${PROFILE}">${icons.github}See gsuttie on GitHub</a></div>`}
     </section>
 
@@ -825,7 +825,7 @@ ${header('../', 'docs')}
 ${footer('../')}`;
 };
 
-const docsIndex = () => `${head('Docs | RateMy', 'What each RateMy tool does, how it scores, how to run it and where to get it.', '../')}
+const docsIndex = () => `${head('Docs | ratemy', 'What each ratemy tool does, how it scores, how to run it and where to get it.', '../')}
 ${header('../', 'docs')}
 <main id="main">
 <div class="doc-hero on-dark">
