@@ -47,13 +47,13 @@ const scoreCols = ['Category', 'Points', 'What earns it'];
 
 const products = [
   {
-    id: 'ratemywaf', name: ['RateMy', 'WAF'], icon: 'shield', port: 5210, dir: 'RateMyWaf',
+    id: 'ratemywaf', name: ['ratemy', 'WAF'], icon: 'shield', port: 5210, dir: 'RateMyWaf',
     repo: 'https://github.com/gsuttie/ratemywaf',
     tag: 'Find every Azure Web Application Firewall in a tenant, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Front Door WAFs, per endpoint and custom domain', 'Application Gateway WAFs, per HTTP listener', 'WAF logs, sorted into false positives and real attacks'],
     sample: { rows: [['a', 'fd-contoso-prod', 96], ['b', 'agw-shop-uksouth', 81], ['c', 'fd-marketing', 64], ['f', 'agw-legacy-internal', 12]], win: ['Switch fd-marketing to Prevention mode', 'C becomes B'] },
     intro: [
-      'RateMyWAF is a read-only Blazor Server app. It finds the Web Application Firewalls in the Azure subscriptions you choose, scores each one out of 100, and turns the score into a grade from A to F.',
+      'ratemyWAF is a read-only Blazor Server app. It finds the Web Application Firewalls in the Azure subscriptions you choose, scores each one out of 100, and turns the score into a grade from A to F.',
       'Every gap comes with the fix, the points the fix gains and the grade it would produce, so you always know which change is worth doing first.',
     ],
     flowsTitle: 'What it rates',
@@ -91,14 +91,14 @@ const products = [
     ],
   },
   {
-    id: 'ratemyazurefirewall', name: ['RateMy', 'Azure|Firewall'], icon: 'wall', port: 5220, dir: 'RateMyAzureFirewall',
+    id: 'ratemyazurefirewall', name: ['ratemy', 'Azure|Firewall'], icon: 'wall', port: 5220, dir: 'RateMyAzureFirewall',
     repo: 'https://github.com/gsuttie/ratemyAzureFirewall',
     tag: 'Find every Azure Firewall in a tenant, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Firewalls in hub virtual networks', 'Firewalls in Virtual WAN secured hubs', 'Firewall logs, sorted into legitimate traffic and real attacks'],
     sample: { rows: [['a', 'afw-hub-uksouth', 93], ['b', 'afw-hub-westeurope', 78], ['c', 'afw-vwan-hub-01', 61], ['d', 'afw-dev-classic', 47]], win: ['Set threat intelligence to Deny on afw-vwan-hub-01', 'C becomes B'] },
     intro: [
-      'RateMyAzureFirewall is a read-only Blazor Server app. It finds the Azure Firewalls in the subscriptions you choose and grades each one from A to F on the policy and rules that drive it.',
-      'It is built the same way as RateMyWAF: the same wizard, the same look and the same 100-point scoring skeleton, applied to Azure Firewall.',
+      'ratemyAzureFirewall is a read-only Blazor Server app. It finds the Azure Firewalls in the subscriptions you choose and grades each one from A to F on the policy and rules that drive it.',
+      'It is built the same way as ratemyWAF: the same wizard, the same look and the same 100-point scoring skeleton, applied to Azure Firewall.',
     ],
     flowsTitle: 'What it rates',
     flows: [
@@ -132,14 +132,14 @@ const products = [
     extras: [],
   },
   {
-    id: 'ratemyazuresecurity', name: ['RateMy', 'Azure|Security'], icon: 'radar', port: 5220, dir: 'RateMyAzureSecurity', unit: 'subscription',
+    id: 'ratemyazuresecurity', name: ['ratemy', 'Azure|Security'], icon: 'radar', port: 5220, dir: 'RateMyAzureSecurity', unit: 'subscription',
     repo: 'https://github.com/gsuttie/ratemyazuresecurity',
     tag: 'Find everything in an Azure tenant that faces the Internet, follow the path traffic takes to reach it, and grade each subscription A to F.',
     rates: ['Every Internet-facing resource, shown as a path with a verdict', 'WAFs, Azure Firewall, the hub network and open data services', 'Defender for Cloud secure score, plans and open recommendations'],
     sample: { rows: [['a', 'Contoso Connectivity', 98], ['b', 'Contoso Production', 77], ['f', 'Contoso Dev-Test', 20]], win: ['Put the 5 open entry points in Contoso Dev-Test behind a WAF or firewall', 'F becomes E'] },
     sampleNote: 'The whole flow then runs on a built-in estate of a connectivity hub, a production spoke and an unconnected dev/test subscription',
     intro: [
-      'RateMyAzureSecurity is a read-only Blazor Server app. It finds what is exposed to the Internet in the Azure subscriptions you choose, works out what stands in front of each resource, scores each subscription out of 100, and turns the score into a grade from A to F.',
+      'ratemyAzureSecurity is a read-only Blazor Server app. It finds what is exposed to the Internet in the Azure subscriptions you choose, works out what stands in front of each resource, scores each subscription out of 100, and turns the score into a grade from A to F.',
       'Each Internet-facing resource is shown as a path, from the Internet through a public IP, Front Door, Application Gateway or Azure Firewall to the backend, with one of five verdicts and the reason for it.',
     ],
     flowsTitle: 'The five verdicts',
@@ -187,13 +187,13 @@ const products = [
     ],
   },
   {
-    id: 'ratemyazuresql', name: ['RateMy', 'Azure|SQL'], icon: 'database', port: 5221, dir: 'RateMyAzureSql',
+    id: 'ratemyazuresql', name: ['ratemy', 'Azure|SQL'], icon: 'database', port: 5221, dir: 'RateMyAzureSql',
     repo: 'https://github.com/gsuttie/ratemyAzureSQLSetup',
     tag: 'Find every Azure SQL database in a tenant and grade each one A to F on security and backups, with ready-to-review scripts for the backup changes.',
     rates: ['SQL Databases and their logical servers', 'SQL Managed Instances', 'Backup plans, with the script to reach them'],
     sample: { rows: [['a', 'sqldb-orders-prod', 94], ['b', 'sqldb-crm-prod', 79], ['c', 'sqlmi-finance/ledger', 66], ['e', 'sqldb-reporting-dev', 38]], win: ['Add long-term retention to sqldb-crm-prod', 'B becomes A'] },
     intro: [
-      'RateMyAzureSQL is a read-only Blazor Server app. It finds the Azure SQL databases in the subscriptions you choose and grades each one from A to F: half the score is security, half is backups.',
+      'ratemyAzureSQL is a read-only Blazor Server app. It finds the Azure SQL databases in the subscriptions you choose and grades each one from A to F: half the score is security, half is backups.',
       'Its third step is a backup planner. You pick the plan you want, it shows what would change on each database, and it writes the PowerShell or Azure CLI script that gets you there.',
     ],
     flowsTitle: 'What it rates',
@@ -237,13 +237,13 @@ const products = [
     ],
   },
   {
-    id: 'ratemyazurebackups', name: ['RateMy', 'Azure|Backups'], icon: 'backup', port: 5220, dir: 'RateMyAzureBackups',
+    id: 'ratemyazurebackups', name: ['ratemy', 'Azure|Backups'], icon: 'backup', port: 5220, dir: 'RateMyAzureBackups',
     repo: 'https://github.com/gsuttie/ratemyAzureBackups',
     tag: 'Find every backup vault in an Azure tenant, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Recovery Services vaults and what they protect', 'Backup vaults for blobs, disks, databases and AKS', 'Backup jobs, and every VM that no vault protects'],
     sample: { rows: [['a', 'rsv-prod-uksouth', 97], ['b', 'bv-data-prod', 82], ['d', 'rsv-shared-services', 51], ['f', 'rsv-old-migration', 0]], win: ['Resume protection on 2 stopped items in rsv-shared-services', 'D becomes B'] },
     intro: [
-      'RateMyAzureBackups is a read-only Blazor Server app. It finds the backup vaults in the subscriptions you choose, checks that every protected item is healthy and has a recent recovery point, and grades each vault from A to F.',
+      'ratemyAzureBackups is a read-only Blazor Server app. It finds the backup vaults in the subscriptions you choose, checks that every protected item is healthy and has a recent recovery point, and grades each vault from A to F.',
       'It also lists every virtual machine in scope that no vault protects, and it is careful to say what it could not assess rather than claim complete coverage.',
     ],
     flowsTitle: 'What it rates',
@@ -291,13 +291,13 @@ const products = [
     ],
   },
   {
-    id: 'ratemyazuredr', name: ['RateMy', 'Azure|DR'], icon: 'globe', port: 5230, dir: 'RateMyAzureDR', unit: 'subscription',
+    id: 'ratemyazuredr', name: ['ratemy', 'Azure|DR'], icon: 'globe', port: 5230, dir: 'RateMyAzureDR', unit: 'subscription',
     repo: 'https://github.com/gsuttie/ratemyAzureDR',
     tag: 'Read the disaster recovery setup of your Azure subscriptions, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Site Recovery replication, its health and the last failover drill', 'Geo-replicated databases and storage, and availability zones', 'Cross-region backup restore, failover routing and Service Health alerts'],
     sample: { rows: [['a', 'Contoso Production', 100], ['b', 'Contoso Customer Portal', 78], ['d', 'Contoso Data Platform', 55], ['f', 'Contoso Legacy Apps', 0]], win: ['Give the 5 single-region data services in Contoso Data Platform a second region', 'D becomes B'] },
     intro: [
-      'RateMyAzureDR is a read-only Blazor Server app. It reads how the Azure subscriptions you choose would cope with losing a region, scores each one out of 100, and turns the score into a grade from A to F.',
+      'ratemyAzureDR is a read-only Blazor Server app. It reads how the Azure subscriptions you choose would cope with losing a region, scores each one out of 100, and turns the score into a grade from A to F.',
       'The categories are weighted by what hurts most in a regional outage: whether the compute and the data can come up somewhere else, whether one zone failure takes the workload down, whether backups can be restored elsewhere, and whether failover has ever been rehearsed.',
     ],
     flowsTitle: null,
@@ -339,13 +339,13 @@ const products = [
     ],
   },
   {
-    id: 'ratemykeyvault', name: ['RateMy', 'Key|Vault'], icon: 'key', port: 5220, dir: 'RateMyKeyVault',
+    id: 'ratemykeyvault', name: ['ratemy', 'Key|Vault'], icon: 'key', port: 5220, dir: 'RateMyKeyVault',
     repo: 'https://github.com/gsuttie/ratemyKeyVault',
     tag: 'Find the Azure Key Vaults in your subscriptions, pick the ones to assess, and grade each one A to F. It never reads a secret value.',
     rates: ['Access control, network exposure and data protection', 'Secrets, keys and certificates that are expired or have no expiry', 'Audit logging, with a fix script per vault'],
     sample: { rows: [['a', 'kv-contoso-prod', 100], ['b', 'kv-contoso-app', 77], ['c', 'kv-contoso-data', 62], ['f', 'kv-contoso-dev', 4]], win: ['Turn on purge protection for kv-contoso-app', 'B becomes A'] },
     intro: [
-      'RateMyKeyVault is a read-only Blazor Server app. It finds the Key Vaults in the subscriptions you choose, lets you tick the ones to assess, and grades each from A to F.',
+      'ratemyKeyVault is a read-only Blazor Server app. It finds the Key Vaults in the subscriptions you choose, lets you tick the ones to assess, and grades each from A to F.',
       'It reads item metadata only: names, enabled state and expiry dates. It cannot read a secret value or key material, and it never asks for one.',
     ],
     flowsTitle: null,
@@ -377,13 +377,13 @@ const products = [
     ],
   },
   {
-    id: 'ratemyazuresubscriptions', name: ['RateMy', 'Azure|Subscriptions'], icon: 'layers', port: 5220, dir: 'RateMyAzureSubscriptions',
+    id: 'ratemyazuresubscriptions', name: ['ratemy', 'Azure|Subscriptions'], icon: 'layers', port: 5220, dir: 'RateMyAzureSubscriptions',
     repo: 'https://github.com/gsuttie/ratemyAzureSubscriptions',
     tag: 'Audit an Azure environment against Microsoft’s best practices, grade six areas A to F, and turn every finding into a prioritised improvement plan.',
     rates: ['Compute, networking, security and storage', 'Microsoft Entra ID and Azure role assignments', 'A P1, P2, P3 improvement plan with effort'],
     sample: { rows: [['b', 'Compute', 83], ['c', 'Networking', 68], ['a', 'Storage', 91], ['d', 'Microsoft Entra ID', 52]], win: ['Block legacy authentication in Entra ID', 'D becomes C'] },
     intro: [
-      'RateMyAzureSubscriptions is a read-only Blazor Server app. It reviews the subscriptions you choose for security, governance, performance, reliability and cost, and grades six areas from A to F.',
+      'ratemyAzureSubscriptions is a read-only Blazor Server app. It reviews the subscriptions you choose for security, governance, performance, reliability and cost, and grades six areas from A to F.',
       'Every finding goes into a prioritised improvement plan, with recommendations based on operational impact and Microsoft guidance, that you can download as a Word document.',
     ],
     flowsTitle: 'The six areas it reviews',
@@ -429,13 +429,13 @@ const products = [
     ],
   },
   {
-    id: 'ratemygithubenterprise', name: ['RateMy', 'GitHub|Enterprise'], icon: 'branch', port: 5220, dir: 'RateMyGitHubEnterprise',
+    id: 'ratemygithubenterprise', name: ['ratemy', 'GitHub|Enterprise'], icon: 'branch', port: 5220, dir: 'RateMyGitHubEnterprise',
     repo: 'https://github.com/gsuttie/ratemyGitHubEnterprise', github: true,
     tag: 'Read the organizations in a GitHub Enterprise, grade each one A to F, and see exactly which change lifts the grade.',
     rates: ['Single sign-on, two-factor and owner counts', 'Branch protection, secret scanning and Dependabot', 'Which repository is missing which control'],
     sample: { rows: [['a', 'contoso-platform', 92], ['b', 'contoso-apps', 80], ['c', 'contoso-data', 63], ['d', 'contoso-labs', 49]], win: ['Require approving reviews across contoso-apps', 'B becomes A'] },
     intro: [
-      'RateMyGitHubEnterprise is a read-only Blazor Server app. It reads the organizations in a GitHub Enterprise and grades each one from A to F.',
+      'ratemyGitHubEnterprise is a read-only Blazor Server app. It reads the organizations in a GitHub Enterprise and grades each one from A to F.',
       'The categories are weighted in the order an attacker meets them: getting an account, getting code onto the default branch, finding a leaked secret, exploiting a dependency, abusing the pipeline, and using privileges members were never meant to have.',
     ],
     flowsTitle: null,
@@ -485,7 +485,7 @@ const products = [
 
 const fullName = (p) => p.name.join('').replaceAll('|', '');
 // "|" marks where a long product name may wrap.
-const nameHtml = (p) => `Rate<span>My</span><wbr>${p.name[1].replaceAll('|', '<wbr>')}`;
+const nameHtml = (p) => `rate<span>my</span><wbr>${p.name[1].replaceAll('|', '<wbr>')}`;
 const repoLabel = (p) => (p.repo ? 'Get it on GitHub' : 'Not on GitHub yet');
 
 /* ── Top ten ──────────────────────────────────────────────────────────── */
@@ -495,11 +495,11 @@ const topTen = [
   ['Stop a good score hiding a serious gap', 'Hard caps hold the grade down while something critical is wrong. A WAF in detection-only mode cannot score above a C, whatever else is right.', 'All nine tools'],
   ['Write the fix script for you', 'PowerShell or Azure CLI, generated for the resource in front of you. You review it and you run it. The tools never run it for you.', 'The seven Azure tools'],
   ['Produce reports you can hand over', 'Summary and detailed-findings reports download as Word documents. Several tools also export Markdown that pastes straight into a GitHub issue.', 'All nine tools'],
-  ['Tell real attacks from false positives', 'The log step reads your firewall logs from Log Analytics and separates noise from genuine attacks, so you tune the right rules.', 'RateMyWAF and RateMyAzureFirewall'],
-  ['Build a prioritised improvement plan', 'Every finding is grouped as P1, P2 or P3 with an effort estimate, filterable by area and downloadable as a Word document.', 'RateMyAzureSubscriptions'],
-  ['Plan your backups and find what is unprotected', 'Pick a target backup plan and see the changes per database, or list every virtual machine that no vault protects.', 'RateMyAzureSQL and RateMyAzureBackups'],
+  ['Tell real attacks from false positives', 'The log step reads your firewall logs from Log Analytics and separates noise from genuine attacks, so you tune the right rules.', 'ratemyWAF and ratemyAzureFirewall'],
+  ['Build a prioritised improvement plan', 'Every finding is grouped as P1, P2 or P3 with an effort estimate, filterable by area and downloadable as a Word document.', 'ratemyAzureSubscriptions'],
+  ['Plan your backups and find what is unprotected', 'Pick a target backup plan and see the changes per database, or list every virtual machine that no vault protects.', 'ratemyAzureSQL and ratemyAzureBackups'],
   ['Run on sample data with no cloud access', 'Click "Try with sample data" and the whole flow runs on a realistic built-in estate that covers every grade band.', 'All nine tools'],
-  ['Stay read-only from start to finish', 'Reader access is enough to scan. Nothing in your environment is ever modified, and RateMyKeyVault never reads a secret value.', 'All nine tools'],
+  ['Stay read-only from start to finish', 'Reader access is enough to scan. Nothing in your environment is ever modified, and ratemyKeyVault never reads a secret value.', 'All nine tools'],
 ];
 
 /* ── Shared page chrome ───────────────────────────────────────────────── */
@@ -613,7 +613,7 @@ ${header('', 'home')}
         <li class="fix"><span class="fix__box">${icons.check.replace('currentColor', '#fff').replace('stroke-width="2"', 'stroke-width="3.5"')}</span><span class="fix__pts">+15</span><span>Send the WAF logs to Log Analytics</span></li>
       </ul>
       <figcaption class="bands__foot">
-        <span>An illustration using RateMyWAF’s scoring model. <span data-status role="status">Score 52, grade D</span>.</span>
+        <span>An illustration using ratemyWAF’s scoring model. <span data-status role="status">Score 52, grade D</span>.</span>
         <button class="bands__replay" type="button" data-replay>Replay</button>
       </figcaption>
     </figure>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RateMyAzureSQL docs | RateMy</title>
+<title>ratemyAzureSQL docs | RateMy</title>
 <meta name="description" content="Find every Azure SQL database in a tenant and grade each one A to F on security and backups, with ready-to-review scripts for the backup changes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,8 +33,8 @@
 <div class="doc-hero on-dark">
   <div class="wrap doc-hero__in">
     <div class="doc-hero__copy">
-      <p class="crumb"><a href="index.html">Docs</a> / RateMyAzureSQL</p>
-      <h1 class="display">Rate<span>My</span><wbr>Azure<wbr>SQL</h1>
+      <p class="crumb"><a href="index.html">Docs</a> / ratemyAzureSQL</p>
+      <h1 class="display">rate<span>my</span><wbr>Azure<wbr>SQL</h1>
       <p class="lede">Find every Azure SQL database in a tenant and grade each one A to F on security and backups, with ready-to-review scripts for the backup changes.</p>
       <div class="btn-row">
         <a class="btn btn--light" href="https://github.com/gsuttie/ratemyAzureSQLSetup"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
@@ -55,14 +55,14 @@
     </nav>
     <nav aria-label="All tools">
       <h2>All tools</h2>
-      <ul><li><a href="ratemywaf.html">RateMyWAF</a></li><li><a href="ratemyazurefirewall.html">RateMyAzureFirewall</a></li><li><a href="ratemyazuresecurity.html">RateMyAzureSecurity</a></li><li><a href="ratemyazuresql.html" aria-current="page">RateMyAzureSQL</a></li><li><a href="ratemyazurebackups.html">RateMyAzureBackups</a></li><li><a href="ratemyazuredr.html">RateMyAzureDR</a></li><li><a href="ratemykeyvault.html">RateMyKeyVault</a></li><li><a href="ratemyazuresubscriptions.html">RateMyAzureSubscriptions</a></li><li><a href="ratemygithubenterprise.html">RateMyGitHubEnterprise</a></li></ul>
+      <ul><li><a href="ratemywaf.html">ratemyWAF</a></li><li><a href="ratemyazurefirewall.html">ratemyAzureFirewall</a></li><li><a href="ratemyazuresecurity.html">ratemyAzureSecurity</a></li><li><a href="ratemyazuresql.html" aria-current="page">ratemyAzureSQL</a></li><li><a href="ratemyazurebackups.html">ratemyAzureBackups</a></li><li><a href="ratemyazuredr.html">ratemyAzureDR</a></li><li><a href="ratemykeyvault.html">ratemyKeyVault</a></li><li><a href="ratemyazuresubscriptions.html">ratemyAzureSubscriptions</a></li><li><a href="ratemygithubenterprise.html">ratemyGitHubEnterprise</a></li></ul>
     </nav>
   </aside>
 
   <article class="doc__body">
     <section>
       <h2 id="what">What it does</h2>
-      <p>RateMyAzureSQL is a read-only Blazor Server app. It finds the Azure SQL databases in the subscriptions you choose and grades each one from A to F: half the score is security, half is backups.</p>
+      <p>ratemyAzureSQL is a read-only Blazor Server app. It finds the Azure SQL databases in the subscriptions you choose and grades each one from A to F: half the score is security, half is backups.</p>
       <p>Its third step is a backup planner. You pick the plan you want, it shows what would change on each database, and it writes the PowerShell or Azure CLI script that gets you there.</p>
       <h3>What it rates</h3>
       <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Flow</th><th scope="col">What it covers</th></tr></thead><tbody>
@@ -114,7 +114,7 @@ dotnet run</pre></div>
       <p>Open <code>http://localhost:5221</code>, choose what to scan, and read the grades.</p>
       <p>No Azure access? Click <strong>Try with sample data</strong> on the home page. The whole flow then runs on a realistic built-in estate that covers every grade band, without calling Azure.</p>
       <div class="warn" style="margin-top:1.25rem">
-        <strong>RateMyAzureSQL has no login of its own.</strong>
+        <strong>ratemyAzureSQL has no login of its own.</strong>
         Every visitor to the app uses the same Azure credential it was started with. Run it on your own workstation, or put it behind authentication you control. If you host it with no sign-in in front, anyone who can reach the URL can read everything that identity can.
       </div>
     </section>
@@ -130,7 +130,7 @@ dotnet run</pre></div>
       <h2 id="reads">What it reads</h2>
       <p>Everything is read through Azure Resource Graph and ARM GET calls.</p>
       <ul class="bullets"><li>Logical servers and managed instances: public network access, private endpoints, minimum TLS version, firewall rules, Entra admin, Defender for SQL, vulnerability assessment, auditing, encryption protector and failover groups.</li><li>Databases: tier and SKU, elastic pool, zone redundancy, backup storage redundancy, point-in-time retention, long-term retention policy, transparent data encryption and geo-replication links.</li><li>On demand in the Backups step, the long-term retention backups that exist for a database.</li></ul>
-      <p>RateMyAzureSQL never modifies a resource. The scripts it generates are PowerShell or Azure CLI that you review and run yourself.</p>
+      <p>ratemyAzureSQL never modifies a resource. The scripts it generates are PowerShell or Azure CLI that you review and run yourself.</p>
     </section>
 
     <section>
@@ -141,14 +141,14 @@ dotnet run</pre></div>
 
     <section class="getit on-dark">
       <h2 id="get">Get it</h2>
-      <p>RateMyAzureSQL is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
+      <p>ratemyAzureSQL is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
       <div class="code"><button class="code__copy" type="button">Copy</button><pre>git clone https://github.com/gsuttie/ratemyAzureSQLSetup.git</pre></div>
       <div class="btn-row"><a class="btn btn--light" href="https://github.com/gsuttie/ratemyAzureSQLSetup"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Open the repository</a><a class="btn btn--outline-light" href="https://github.com/gsuttie/ratemyAzureSQLSetup/blob/main/LICENSE">Read the licence</a></div>
     </section>
 
     <nav class="pager" aria-label="More docs">
-      <a href="ratemyazuresecurity.html">Previous: RateMyAzureSecurity</a>
-      <a href="ratemyazurebackups.html">Next: RateMyAzureBackups</a>
+      <a href="ratemyazuresecurity.html">Previous: ratemyAzureSecurity</a>
+      <a href="ratemyazurebackups.html">Next: ratemyAzureBackups</a>
     </nav>
   </article>
 </div>
