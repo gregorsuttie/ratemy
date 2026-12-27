@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateMyAzureSecurity docs | RateMy</title>
+<meta name="description" content="Find everything in an Azure tenant that faces the Internet, follow the path traffic takes to reach it, and grade each subscription A to F.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css?v=8e972c68">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="../index.html" aria-label="RateMy home">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>RateMy
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="../index.html#tools">Tools</a>
+      <a href="../index.html#top-ten">Top ten</a>
+      <a href="../index.html#free">Free to use</a>
+      <a href="../docs/index.html" aria-current="page">Docs</a>
+      <a class="btn" href="https://github.com/gsuttie"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+      <a class="site-logo" href="https://gregorsuttie.github.io/" aria-label="Azure Greg, Gregor Suttie's site"><img src="../assets/azuregreg.png" alt="Azure Greg" width="217" height="224"></a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="doc-hero on-dark">
+  <div class="wrap doc-hero__in">
+    <div class="doc-hero__copy">
+      <p class="crumb"><a href="index.html">Docs</a> / RateMyAzureSecurity</p>
+      <h1 class="display">Rate<span>My</span><wbr>Azure<wbr>Security</h1>
+      <p class="lede">Find everything in an Azure tenant that faces the Internet, follow the path traffic takes to reach it, and grade each subscription A to F.</p>
+      <div class="btn-row">
+        <a class="btn btn--light" href="https://github.com/gsuttie/ratemyazuresecurity"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+        <a class="btn btn--outline-light" href="#run">Run it</a>
+      </div>
+    </div>
+    <ol class="ladder" aria-hidden="true">
+      <li class="band--a"><span>90 to 100</span><b>A</b></li><li class="band--b"><span>75 to 89</span><b>B</b></li><li class="band--c"><span>60 to 74</span><b>C</b></li><li class="band--d"><span>45 to 59</span><b>D</b></li><li class="band--e"><span>30 to 44</span><b>E</b></li><li class="band--f"><span>0 to 29</span><b>F</b></li>
+    </ol>
+  </div>
+</div>
+
+<div class="wrap doc">
+  <aside class="doc__side">
+    <nav aria-label="On this page">
+      <h2>On this page</h2>
+      <ul><li><a href="#what">What it does</a></li><li><a href="#how">How it works</a></li><li><a href="#scoring">Scoring model</a></li><li><a href="#run">Run it</a></li><li><a href="#access">Access it needs</a></li><li><a href="#reads">What it reads</a></li><li><a href="#more-0">Know the limits</a></li><li><a href="#get">Get it</a></li></ul>
+    </nav>
+    <nav aria-label="All tools">
+      <h2>All tools</h2>
+      <ul><li><a href="ratemywaf.html">RateMyWAF</a></li><li><a href="ratemyazurefirewall.html">RateMyAzureFirewall</a></li><li><a href="ratemyazuresecurity.html" aria-current="page">RateMyAzureSecurity</a></li><li><a href="ratemyazuresql.html">RateMyAzureSQL</a></li><li><a href="ratemyazurebackups.html">RateMyAzureBackups</a></li><li><a href="ratemyazuredr.html">RateMyAzureDR</a></li><li><a href="ratemykeyvault.html">RateMyKeyVault</a></li><li><a href="ratemyazuresubscriptions.html">RateMyAzureSubscriptions</a></li><li><a href="ratemygithubenterprise.html">RateMyGitHubEnterprise</a></li></ul>
+    </nav>
+  </aside>
+
+  <article class="doc__body">
+    <section>
+      <h2 id="what">What it does</h2>
+      <p>RateMyAzureSecurity is a read-only Blazor Server app. It finds what is exposed to the Internet in the Azure subscriptions you choose, works out what stands in front of each resource, scores each subscription out of 100, and turns the score into a grade from A to F.</p>
+      <p>Each Internet-facing resource is shown as a path, from the Internet through a public IP, Front Door, Application Gateway or Azure Firewall to the backend, with one of five verdicts and the reason for it.</p>
+      <h3>The five verdicts</h3>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Verdict</th><th scope="col">What it means</th></tr></thead><tbody>
+        <tr><td>Critical</td><td>Management ports (22, 3389, 5985, 5986) or all ports open to the whole Internet, a data store open to every address, or data readable without credentials.</td></tr>
+        <tr><td>Direct</td><td>Reachable from the Internet with nothing inspecting the traffic.</td></tr>
+        <tr><td>Partial</td><td>Something is in front, but it only logs, can be bypassed, or is only partly restricted.</td></tr>
+        <tr><td>Protected</td><td>Reached only through a WAF in Prevention mode, a hardened firewall, or a restricted network rule set.</td></tr>
+        <tr><td>Not exposed</td><td>Has a public address or hostname, but nothing can reach it.</td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section>
+      <h2 id="how">How it works</h2>
+      <p>The flow is four steps.</p>
+      <ol class="steps">
+        <li><strong>Scope</strong>Pick the tenant and subscriptions. Subscriptions that look like a hub, with a firewall, gateways or a virtual hub, are marked.</li>
+        <li><strong>Grades</strong>The overall grade, the hub and network topology, a rating per subscription with its improvements, findings with fixes and Word reports.</li>
+        <li><strong>Exposure</strong>Every Internet-facing resource as a path from the Internet to the backend, with a verdict and the reason for it.</li>
+        <li><strong>Recommendations</strong>Defender for Cloud secure score and plans, plus the open Defender for Cloud and Azure Advisor security recommendations.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2 id="scoring">Scoring model</h2>
+      <p>Each subscription earns up to 100 points.  A is 90 or more, B is 75 or more, C is 60 or more, D is 45 or more, E is 30 or more, and F is anything below 30.</p>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">Category</th><th scope="col">Points</th><th scope="col">What earns it</th></tr></thead><tbody>
+        <tr><td>Internet exposure</td><td class="num">25</td><td>Share of compute and application entry points that are protected rather than open, weighted by how badly.</td></tr>
+        <tr><td>Edge protection</td><td class="num">20</td><td>WAF in Prevention on every web edge 14, Azure Firewall threat intelligence and IDPS 6.</td></tr>
+        <tr><td>Network architecture</td><td class="num">15</td><td>Connected to a hub 6, NSG on every workload subnet 4, forced egress through a firewall 3, DDoS protection 2.</td></tr>
+        <tr><td>Data and platform services</td><td class="num">15</td><td>Storage, databases, vaults and registries private or restricted rather than open.</td></tr>
+        <tr><td>Defender for Cloud</td><td class="num">15</td><td>Relevant Defender plans switched on 8, secure score 7.</td></tr>
+        <tr><td>Open recommendations</td><td class="num">10</td><td>Few high-severity Defender recommendations 6, few high-impact Advisor security recommendations 4.</td></tr>
+      </tbody></table></div>
+      <h3>Caps</h3>
+      <p>Some gaps cannot be made up for elsewhere. When one of these is true, the grade cannot go above the letter shown. The weakest subscription sets the overall grade.</p>
+      <ul class="caps">
+        <li><span class="grade grade--sm grade--d" aria-label="At most D">D</span><span>Management ports or all ports open to the Internet.</span></li>
+        <li><span class="grade grade--sm grade--d" aria-label="At most D">D</span><span>A data store open to the whole Internet or readable anonymously.</span></li>
+        <li><span class="grade grade--sm grade--c" aria-label="At most C">C</span><span>A public web edge without a WAF.</span></li>
+        <li><span class="grade grade--sm grade--b" aria-label="At most B">B</span><span>No Defender for Cloud plan switched on.</span></li>
+      </ul>
+      <p>Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.</p>
+    </section>
+
+    <section>
+      <h2 id="run">Run it</h2>
+      <p>You need: .NET 10 SDK, the Azure CLI, and a signed-in account with Reader access to the subscriptions you want to scan.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>az login                       # optionally: az login --tenant &lt;tenant-id&gt;
+cd src/RateMyAzureSecurity
+dotnet run</pre></div>
+      <p>Open <code>http://localhost:5220</code>, choose what to scan, and read the grades.</p>
+      <p>No Azure access? Click <strong>Try with sample data</strong> on the home page. The whole flow then runs on a built-in estate of a connectivity hub, a production spoke and an unconnected dev/test subscription, without calling Azure.</p>
+      <div class="warn" style="margin-top:1.25rem">
+        <strong>RateMyAzureSecurity has no login of its own.</strong>
+        Every visitor to the app uses the same Azure credential it was started with. Run it on your own workstation, or put it behind authentication you control. If you host it with no sign-in in front, anyone who can reach the URL can read everything that identity can.
+      </div>
+    </section>
+
+    <section>
+      <h2 id="access">Access it needs</h2>
+      <p>The credential the app runs with needs:</p>
+      <ul class="bullets"><li>Reader on the subscriptions.</li><li>Security Reader is useful where Reader alone does not return Defender for Cloud data. A part of the scan that cannot be read is listed as a warning on the Grades step rather than failing the scan.</li></ul>
+      <p>The app uses your Azure CLI sign-in by default. To run it somewhere without the Azure CLI, set <code>Azure:Credential</code> to <code>Default</code> in <code>appsettings.json</code>.</p>
+    </section>
+
+    <section>
+      <h2 id="reads">What it reads</h2>
+      <p>Everything is read through Azure Resource Graph and ARM GET calls. To find the hub, the network topology is read across every subscription the credential can see in the tenant, not only the ones selected. Everything else is read for the selected subscriptions only.</p>
+      <ul class="bullets"><li>Resource Graph Resources: public IPs, network interfaces, NSGs, load balancers, Application Gateways, Front Doors, WAF policies, virtual networks and peerings, route tables, Azure Firewalls and firewall policies, virtual hubs, gateways, web apps, container apps, AKS, API Management and container groups.</li><li>Data and platform services: Storage, Key Vault, SQL, PostgreSQL and MySQL flexible servers, Cosmos DB, Container Registry, Azure AI services and AI Search, for public network access, firewall rules and private endpoints.</li><li>Resource Graph cdnresources: Front Door endpoints, custom domains and security policies.</li><li>Resource Graph securityresources and advisorresources: Defender plans, secure score, unhealthy assessments and Advisor security recommendations.</li><li>ARM GET: Front Door origins, firewall policy rule collection groups (DNAT rules), web app access restrictions, SQL, PostgreSQL and MySQL firewall rules, and blob container access levels.</li></ul>
+      <p>RateMyAzureSecurity never modifies a resource. The fixes it suggests are steps you carry out yourself.</p>
+    </section>
+
+    <section>
+      <h2 id="more-0">Know the limits</h2>
+      <ul class="bullets"><li>The Resource Graph queries and ARM API versions have been exercised against the sample estate and canned JSON in the tests, not yet against a live tenant.</li><li>Not covered: Service Bus, Event Hubs, Redis, Static Web Apps, and the network interfaces of virtual machine scale sets.</li><li>NSG evaluation considers inbound TCP and any-protocol rules with Internet-wide sources. Application security groups and Azure Virtual Network Manager security admin rules are not evaluated.</li><li>A grade is a reading of configuration, not a penetration test.</li></ul>
+    </section>
+
+    <section class="getit on-dark">
+      <h2 id="get">Get it</h2>
+      <p>RateMyAzureSecurity is free and open source under the MIT licence. Anyone can use it, copy it, change it and share it, including commercially.</p>
+      <div class="code"><button class="code__copy" type="button">Copy</button><pre>git clone https://github.com/gsuttie/ratemyazuresecurity.git</pre></div>
+      <div class="btn-row"><a class="btn btn--light" href="https://github.com/gsuttie/ratemyazuresecurity"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Open the repository</a><a class="btn btn--outline-light" href="https://github.com/gsuttie/ratemyazuresecurity/blob/main/LICENSE">Read the licence</a></div>
+    </section>
+
+    <nav class="pager" aria-label="More docs">
+      <a href="ratemyazurefirewall.html">Previous: RateMyAzureFirewall</a>
+      <a href="ratemyazuresql.html">Next: RateMyAzureSQL</a>
+    </nav>
+  </article>
+</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap site-foot__in">
+    <p>RateMy tools are free and open source under the MIT licence. Built by Gregor Suttie.</p>
+    <nav aria-label="Footer">
+      <a href="../docs/index.html">Docs</a>
+      <a href="../index.html#free">Licence</a>
+      <a href="https://github.com/gsuttie">GitHub</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=8e972c68"></script>
+</body>
+</html>

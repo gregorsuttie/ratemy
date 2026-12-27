@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RateMy: free tools that grade your Azure and GitHub setup A to F</title>
-<meta name="description" content="Eight free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.">
+<meta name="description" content="Nine free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=8ab9a80b">
+<link rel="stylesheet" href="assets/site.css?v=8e972c68">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -35,9 +35,9 @@
   <div class="wrap hero__in">
     <div class="hero__copy">
       <h1 class="display">What grade would your Azure get?</h1>
-      <p class="lede">Eight free, open-source tools that scan your Azure and GitHub setup, grade every resource from A to F, and show the exact change that lifts each grade.</p>
+      <p class="lede">Nine free, open-source tools that scan your Azure and GitHub setup, grade every resource from A to F, and show the exact change that lifts each grade.</p>
       <div class="btn-row">
-        <a class="btn" href="#tools">See the eight tools</a>
+        <a class="btn" href="#tools">See the nine tools</a>
         <a class="btn btn--ghost" href="#free">Get them free on GitHub</a>
       </div>
       <ul class="hero__facts">
@@ -72,17 +72,18 @@
   </div>
 </section>
 
-<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The eight RateMy tools">
+<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The nine RateMy tools">
   <div class="wrap">
     <div class="section__head">
       <div>
-        <h2 class="display">Eight tools. All free.</h2>
+        <h2 class="display">Nine tools. All free.</h2>
         <p class="lede" style="margin-top:1rem">Each one is a small web app you run yourself. Point it at a tenant, read the grades, fix what matters.</p>
       </div>
     </div>
     <div class="car__tabs" role="tablist" aria-label="Choose a tool">
       <button class="car__tab" type="button" role="tab" id="tab-ratemywaf" aria-controls="slide-ratemywaf" aria-selected="true">RateMyWAF</button>
       <button class="car__tab" type="button" role="tab" id="tab-ratemyazurefirewall" aria-controls="slide-ratemyazurefirewall" aria-selected="false">RateMyAzureFirewall</button>
+      <button class="car__tab" type="button" role="tab" id="tab-ratemyazuresecurity" aria-controls="slide-ratemyazuresecurity" aria-selected="false">RateMyAzureSecurity</button>
       <button class="car__tab" type="button" role="tab" id="tab-ratemyazuresql" aria-controls="slide-ratemyazuresql" aria-selected="false">RateMyAzureSQL</button>
       <button class="car__tab" type="button" role="tab" id="tab-ratemyazurebackups" aria-controls="slide-ratemyazurebackups" aria-selected="false">RateMyAzureBackups</button>
       <button class="car__tab" type="button" role="tab" id="tab-ratemyazuredr" aria-controls="slide-ratemyazuredr" aria-selected="false">RateMyAzureDR</button>
@@ -133,6 +134,27 @@
             <li class="result__row"><span class="grade grade--d" aria-label="Grade D">D</span><span class="result__name">afw-dev-classic</span><span class="result__score">47</span></li>
           </ul>
           <p class="result__win"><strong>Biggest win:</strong> Set threat intelligence to Deny on afw-vwan-hub-01. C becomes B.</p>
+        </div>
+      </article>
+      <article class="slide" id="slide-ratemyazuresecurity" role="tabpanel" aria-labelledby="tab-ratemyazuresecurity">
+        <div class="slide__copy">
+          <div class="slide__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.4-6.4"/><circle cx="12" cy="12" r="1"/></svg></div>
+          <h3 class="slide__name">Rate<span>My</span><wbr>Azure<wbr>Security</h3>
+          <p class="slide__tag">Find everything in an Azure tenant that faces the Internet, follow the path traffic takes to reach it, and grade each subscription A to F.</p>
+          <ul class="slide__rates"><li>Every Internet-facing resource, shown as a path with a verdict</li><li>WAFs, Azure Firewall, the hub network and open data services</li><li>Defender for Cloud secure score, plans and open recommendations</li></ul>
+          <div class="btn-row">
+            <a class="btn btn--light" href="docs/ratemyazuresecurity.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/></svg>Read the docs</a>
+            <a class="btn btn--outline-light" href="https://github.com/gsuttie/ratemyazuresecurity"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Get it on GitHub</a>
+          </div>
+        </div>
+        <div class="result" aria-label="Example result">
+          <p class="result__title">Example result from the built-in sample data</p>
+          <ul class="result__rows">
+            <li class="result__row"><span class="grade grade--a" aria-label="Grade A">A</span><span class="result__name">Contoso Connectivity</span><span class="result__score">98</span></li>
+            <li class="result__row"><span class="grade grade--b" aria-label="Grade B">B</span><span class="result__name">Contoso Production</span><span class="result__score">77</span></li>
+            <li class="result__row"><span class="grade grade--f" aria-label="Grade F">F</span><span class="result__name">Contoso Dev-Test</span><span class="result__score">20</span></li>
+          </ul>
+          <p class="result__win"><strong>Biggest win:</strong> Put the 5 open entry points in Contoso Dev-Test behind a WAF or firewall. F becomes E.</p>
         </div>
       </article>
       <article class="slide" id="slide-ratemyazuresql" role="tabpanel" aria-labelledby="tab-ratemyazuresql">
@@ -269,7 +291,7 @@
       </article>
     </div>
     <div class="car__bar">
-      <span class="car__count" data-count aria-live="polite">1 of 8</span>
+      <span class="car__count" data-count aria-live="polite">1 of 9</span>
       <div class="car__ctrls">
         <button class="car__btn" type="button" data-pause aria-label="Pause the carousel"><span class="i-pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></span><span class="i-play" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></button>
         <button class="car__btn" type="button" data-prev aria-label="Previous tool"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -286,16 +308,16 @@
       <p class="lede">The short version of what you get when you run one.</p>
     </div>
     <ol class="ten">
-      <li class="ten__item"><div><h3>Grade every resource from A to F</h3><p>Each tool scans the tenant and subscriptions you pick, scores every resource out of 100 and gives it a letter you can explain in one breath.</p><span class="ten__where">All eight tools</span></div></li>
-      <li class="ten__item"><div><h3>Show the exact change that lifts the grade</h3><p>Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.</p><span class="ten__where">All eight tools</span></div></li>
-      <li class="ten__item"><div><h3>Stop a good score hiding a serious gap</h3><p>Hard caps hold the grade down while something critical is wrong. A WAF in detection-only mode cannot score above a C, whatever else is right.</p><span class="ten__where">All eight tools</span></div></li>
+      <li class="ten__item"><div><h3>Grade every resource from A to F</h3><p>Each tool scans the tenant and subscriptions you pick, scores every resource out of 100 and gives it a letter you can explain in one breath.</p><span class="ten__where">All nine tools</span></div></li>
+      <li class="ten__item"><div><h3>Show the exact change that lifts the grade</h3><p>Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.</p><span class="ten__where">All nine tools</span></div></li>
+      <li class="ten__item"><div><h3>Stop a good score hiding a serious gap</h3><p>Hard caps hold the grade down while something critical is wrong. A WAF in detection-only mode cannot score above a C, whatever else is right.</p><span class="ten__where">All nine tools</span></div></li>
       <li class="ten__item"><div><h3>Write the fix script for you</h3><p>PowerShell or Azure CLI, generated for the resource in front of you. You review it and you run it. The tools never run it for you.</p><span class="ten__where">The seven Azure tools</span></div></li>
-      <li class="ten__item"><div><h3>Produce reports you can hand over</h3><p>Summary and detailed-findings reports download as Word documents. Several tools also export Markdown that pastes straight into a GitHub issue.</p><span class="ten__where">All eight tools</span></div></li>
+      <li class="ten__item"><div><h3>Produce reports you can hand over</h3><p>Summary and detailed-findings reports download as Word documents. Several tools also export Markdown that pastes straight into a GitHub issue.</p><span class="ten__where">All nine tools</span></div></li>
       <li class="ten__item"><div><h3>Tell real attacks from false positives</h3><p>The log step reads your firewall logs from Log Analytics and separates noise from genuine attacks, so you tune the right rules.</p><span class="ten__where">RateMyWAF and RateMyAzureFirewall</span></div></li>
       <li class="ten__item"><div><h3>Build a prioritised improvement plan</h3><p>Every finding is grouped as P1, P2 or P3 with an effort estimate, filterable by area and downloadable as a Word document.</p><span class="ten__where">RateMyAzureSubscriptions</span></div></li>
       <li class="ten__item"><div><h3>Plan your backups and find what is unprotected</h3><p>Pick a target backup plan and see the changes per database, or list every virtual machine that no vault protects.</p><span class="ten__where">RateMyAzureSQL and RateMyAzureBackups</span></div></li>
-      <li class="ten__item"><div><h3>Run on sample data with no cloud access</h3><p>Click "Try with sample data" and the whole flow runs on a realistic built-in estate that covers every grade band.</p><span class="ten__where">All eight tools</span></div></li>
-      <li class="ten__item"><div><h3>Stay read-only from start to finish</h3><p>Reader access is enough to scan. Nothing in your environment is ever modified, and RateMyKeyVault never reads a secret value.</p><span class="ten__where">All eight tools</span></div></li>
+      <li class="ten__item"><div><h3>Run on sample data with no cloud access</h3><p>Click "Try with sample data" and the whole flow runs on a realistic built-in estate that covers every grade band.</p><span class="ten__where">All nine tools</span></div></li>
+      <li class="ten__item"><div><h3>Stay read-only from start to finish</h3><p>Reader access is enough to scan. Nothing in your environment is ever modified, and RateMyKeyVault never reads a secret value.</p><span class="ten__where">All nine tools</span></div></li>
     </ol>
   </div>
 </section>
@@ -320,6 +342,7 @@
         <tbody>
           <tr><th scope="row"><a href="docs/ratemywaf.html">RateMyWAF</a></th><td><span class="pill pill--ok">MIT</span></td><td><a href="https://github.com/gsuttie/ratemywaf">github.com/gsuttie/ratemywaf</a></td></tr>
           <tr><th scope="row"><a href="docs/ratemyazurefirewall.html">RateMyAzureFirewall</a></th><td><span class="pill pill--ok">MIT</span></td><td><a href="https://github.com/gsuttie/RateMyAzureFirewall">github.com/gsuttie/RateMyAzureFirewall</a></td></tr>
+          <tr><th scope="row"><a href="docs/ratemyazuresecurity.html">RateMyAzureSecurity</a></th><td><span class="pill pill--ok">MIT</span></td><td><a href="https://github.com/gsuttie/ratemyazuresecurity">github.com/gsuttie/ratemyazuresecurity</a></td></tr>
           <tr><th scope="row"><a href="docs/ratemyazuresql.html">RateMyAzureSQL</a></th><td><span class="pill pill--ok">MIT</span></td><td><a href="https://github.com/gsuttie/RateMyAzureSQLSetup">github.com/gsuttie/RateMyAzureSQLSetup</a></td></tr>
           <tr><th scope="row"><a href="docs/ratemyazurebackups.html">RateMyAzureBackups</a></th><td><span class="pill pill--ok">MIT</span></td><td><a href="https://github.com/gsuttie/RateMyAzureBackups">github.com/gsuttie/RateMyAzureBackups</a></td></tr>
           <tr><th scope="row"><a href="docs/ratemyazuredr.html">RateMyAzureDR</a></th><td><span class="pill pill--ok">MIT</span></td><td><a href="https://github.com/gsuttie/RateMyAzureDR">github.com/gsuttie/RateMyAzureDR</a></td></tr>
@@ -344,6 +367,6 @@
     </nav>
   </div>
 </footer>
-<script src="assets/site.js?v=8ab9a80b"></script>
+<script src="assets/site.js?v=8e972c68"></script>
 </body>
 </html>

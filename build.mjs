@@ -23,6 +23,7 @@ const svg = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const icons = {
   shield: svg('<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><circle cx="12" cy="11.5" r="3"/><path d="M9 11.5h6M12 8.5v6"/>'),
   wall: svg('<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9.3h18M3 14.7h18M9 4v5.3M15 4v5.3M6 9.3v5.4M12 9.3v5.4M18 9.3v5.4M9 14.7V20M15 14.7V20"/>'),
+  radar: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6.4-6.4"/><circle cx="12" cy="12" r="1"/>'),
   database: svg('<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>'),
   backup: svg('<path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 18v-5h5"/><path d="M12 8v4l3 2"/>'),
   globe: svg('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.400-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.500 5.600 12 3z"/>'),
@@ -129,6 +130,61 @@ const products = [
     readsVia: 'Everything is read through Azure Resource Graph and ARM GET calls.',
     fixNote: 'The fix scripts it generates are PowerShell that you review and run yourself.',
     extras: [],
+  },
+  {
+    id: 'ratemyazuresecurity', name: ['RateMy', 'Azure|Security'], icon: 'radar', port: 5220, dir: 'RateMyAzureSecurity', unit: 'subscription',
+    repo: 'https://github.com/gsuttie/ratemyazuresecurity',
+    tag: 'Find everything in an Azure tenant that faces the Internet, follow the path traffic takes to reach it, and grade each subscription A to F.',
+    rates: ['Every Internet-facing resource, shown as a path with a verdict', 'WAFs, Azure Firewall, the hub network and open data services', 'Defender for Cloud secure score, plans and open recommendations'],
+    sample: { rows: [['a', 'Contoso Connectivity', 98], ['b', 'Contoso Production', 77], ['f', 'Contoso Dev-Test', 20]], win: ['Put the 5 open entry points in Contoso Dev-Test behind a WAF or firewall', 'F becomes E'] },
+    sampleNote: 'The whole flow then runs on a built-in estate of a connectivity hub, a production spoke and an unconnected dev/test subscription',
+    intro: [
+      'RateMyAzureSecurity is a read-only Blazor Server app. It finds what is exposed to the Internet in the Azure subscriptions you choose, works out what stands in front of each resource, scores each subscription out of 100, and turns the score into a grade from A to F.',
+      'Each Internet-facing resource is shown as a path, from the Internet through a public IP, Front Door, Application Gateway or Azure Firewall to the backend, with one of five verdicts and the reason for it.',
+    ],
+    flowsTitle: 'The five verdicts',
+    flowCols: ['Verdict', 'What it means'],
+    flows: [
+      ['Critical', 'Management ports (22, 3389, 5985, 5986) or all ports open to the whole Internet, a data store open to every address, or data readable without credentials.'],
+      ['Direct', 'Reachable from the Internet with nothing inspecting the traffic.'],
+      ['Partial', 'Something is in front, but it only logs, can be bypassed, or is only partly restricted.'],
+      ['Protected', 'Reached only through a WAF in Prevention mode, a hardened firewall, or a restricted network rule set.'],
+      ['Not exposed', 'Has a public address or hostname, but nothing can reach it.'],
+    ],
+    steps: [
+      ['Scope', 'Pick the tenant and subscriptions. Subscriptions that look like a hub, with a firewall, gateways or a virtual hub, are marked.'],
+      ['Grades', 'The overall grade, the hub and network topology, a rating per subscription with its improvements, findings with fixes and Word reports.'],
+      ['Exposure', 'Every Internet-facing resource as a path from the Internet to the backend, with a verdict and the reason for it.'],
+      ['Recommendations', 'Defender for Cloud secure score and plans, plus the open Defender for Cloud and Azure Advisor security recommendations.'],
+    ],
+    scoring: [
+      ['Internet exposure', 25, 'Share of compute and application entry points that are protected rather than open, weighted by how badly.'],
+      ['Edge protection', 20, 'WAF in Prevention on every web edge 14, Azure Firewall threat intelligence and IDPS 6.'],
+      ['Network architecture', 15, 'Connected to a hub 6, NSG on every workload subnet 4, forced egress through a firewall 3, DDoS protection 2.'],
+      ['Data and platform services', 15, 'Storage, databases, vaults and registries private or restricted rather than open.'],
+      ['Defender for Cloud', 15, 'Relevant Defender plans switched on 8, secure score 7.'],
+      ['Open recommendations', 10, 'Few high-severity Defender recommendations 6, few high-impact Advisor security recommendations 4.'],
+    ],
+    caps: [['d', 'Management ports or all ports open to the Internet.'], ['d', 'A data store open to the whole Internet or readable anonymously.'], ['c', 'A public web edge without a WAF.'], ['b', 'No Defender for Cloud plan switched on.']],
+    capsNote: 'The weakest subscription sets the overall grade.',
+    perms: ['Reader on the subscriptions.', 'Security Reader is useful where Reader alone does not return Defender for Cloud data. A part of the scan that cannot be read is listed as a warning on the Grades step rather than failing the scan.'],
+    reads: [
+      'Resource Graph Resources: public IPs, network interfaces, NSGs, load balancers, Application Gateways, Front Doors, WAF policies, virtual networks and peerings, route tables, Azure Firewalls and firewall policies, virtual hubs, gateways, web apps, container apps, AKS, API Management and container groups.',
+      'Data and platform services: Storage, Key Vault, SQL, PostgreSQL and MySQL flexible servers, Cosmos DB, Container Registry, Azure AI services and AI Search, for public network access, firewall rules and private endpoints.',
+      'Resource Graph cdnresources: Front Door endpoints, custom domains and security policies.',
+      'Resource Graph securityresources and advisorresources: Defender plans, secure score, unhealthy assessments and Advisor security recommendations.',
+      'ARM GET: Front Door origins, firewall policy rule collection groups (DNAT rules), web app access restrictions, SQL, PostgreSQL and MySQL firewall rules, and blob container access levels.',
+    ],
+    readsVia: 'Everything is read through Azure Resource Graph and ARM GET calls. To find the hub, the network topology is read across every subscription the credential can see in the tenant, not only the ones selected. Everything else is read for the selected subscriptions only.',
+    fixNote: 'The fixes it suggests are steps you carry out yourself.',
+    extras: [
+      ['Know the limits', [[
+        'The Resource Graph queries and ARM API versions have been exercised against the sample estate and canned JSON in the tests, not yet against a live tenant.',
+        'Not covered: Service Bus, Event Hubs, Redis, Static Web Apps, and the network interfaces of virtual machine scale sets.',
+        'NSG evaluation considers inbound TCP and any-protocol rules with Internet-wide sources. Application security groups and Azure Virtual Network Manager security admin rules are not evaluated.',
+        'A grade is a reading of configuration, not a penetration test.',
+      ]]],
+    ],
   },
   {
     id: 'ratemyazuresql', name: ['RateMy', 'Azure|SQL'], icon: 'database', port: 5221, dir: 'RateMyAzureSql',
@@ -434,16 +490,16 @@ const repoLabel = (p) => (p.repo ? 'Get it on GitHub' : 'Not on GitHub yet');
 
 /* ── Top ten ──────────────────────────────────────────────────────────── */
 const topTen = [
-  ['Grade every resource from A to F', 'Each tool scans the tenant and subscriptions you pick, scores every resource out of 100 and gives it a letter you can explain in one breath.', 'All eight tools'],
-  ['Show the exact change that lifts the grade', 'Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.', 'All eight tools'],
-  ['Stop a good score hiding a serious gap', 'Hard caps hold the grade down while something critical is wrong. A WAF in detection-only mode cannot score above a C, whatever else is right.', 'All eight tools'],
+  ['Grade every resource from A to F', 'Each tool scans the tenant and subscriptions you pick, scores every resource out of 100 and gives it a letter you can explain in one breath.', 'All nine tools'],
+  ['Show the exact change that lifts the grade', 'Every improvement is listed with the points it gains and the grade it would produce, so the biggest win is always visible.', 'All nine tools'],
+  ['Stop a good score hiding a serious gap', 'Hard caps hold the grade down while something critical is wrong. A WAF in detection-only mode cannot score above a C, whatever else is right.', 'All nine tools'],
   ['Write the fix script for you', 'PowerShell or Azure CLI, generated for the resource in front of you. You review it and you run it. The tools never run it for you.', 'The seven Azure tools'],
-  ['Produce reports you can hand over', 'Summary and detailed-findings reports download as Word documents. Several tools also export Markdown that pastes straight into a GitHub issue.', 'All eight tools'],
+  ['Produce reports you can hand over', 'Summary and detailed-findings reports download as Word documents. Several tools also export Markdown that pastes straight into a GitHub issue.', 'All nine tools'],
   ['Tell real attacks from false positives', 'The log step reads your firewall logs from Log Analytics and separates noise from genuine attacks, so you tune the right rules.', 'RateMyWAF and RateMyAzureFirewall'],
   ['Build a prioritised improvement plan', 'Every finding is grouped as P1, P2 or P3 with an effort estimate, filterable by area and downloadable as a Word document.', 'RateMyAzureSubscriptions'],
   ['Plan your backups and find what is unprotected', 'Pick a target backup plan and see the changes per database, or list every virtual machine that no vault protects.', 'RateMyAzureSQL and RateMyAzureBackups'],
-  ['Run on sample data with no cloud access', 'Click "Try with sample data" and the whole flow runs on a realistic built-in estate that covers every grade band.', 'All eight tools'],
-  ['Stay read-only from start to finish', 'Reader access is enough to scan. Nothing in your environment is ever modified, and RateMyKeyVault never reads a secret value.', 'All eight tools'],
+  ['Run on sample data with no cloud access', 'Click "Try with sample data" and the whole flow runs on a realistic built-in estate that covers every grade band.', 'All nine tools'],
+  ['Stay read-only from start to finish', 'Reader access is enough to scan. Nothing in your environment is ever modified, and RateMyKeyVault never reads a secret value.', 'All nine tools'],
 ];
 
 /* ── Shared page chrome ───────────────────────────────────────────────── */
@@ -524,7 +580,7 @@ const slide = (p, i) => `
         </div>
       </article>`;
 
-const home = () => `${head('RateMy: free tools that grade your Azure and GitHub setup A to F', 'Eight free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.', '')}
+const home = () => `${head('RateMy: free tools that grade your Azure and GitHub setup A to F', 'Nine free, open-source tools that scan your Azure and GitHub setup, grade every resource A to F and show the exact change that lifts each grade.', '')}
 ${header('', 'home')}
 <main id="main">
 
@@ -532,9 +588,9 @@ ${header('', 'home')}
   <div class="wrap hero__in">
     <div class="hero__copy">
       <h1 class="display">What grade would your Azure get?</h1>
-      <p class="lede">Eight free, open-source tools that scan your Azure and GitHub setup, grade every resource from A to F, and show the exact change that lifts each grade.</p>
+      <p class="lede">Nine free, open-source tools that scan your Azure and GitHub setup, grade every resource from A to F, and show the exact change that lifts each grade.</p>
       <div class="btn-row">
-        <a class="btn" href="#tools">See the eight tools</a>
+        <a class="btn" href="#tools">See the nine tools</a>
         <a class="btn btn--ghost" href="#free">Get them free on GitHub</a>
       </div>
       <ul class="hero__facts">
@@ -564,11 +620,11 @@ ${header('', 'home')}
   </div>
 </section>
 
-<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The eight RateMy tools">
+<section class="section showcase on-dark" id="tools" data-carousel aria-roledescription="carousel" aria-label="The nine RateMy tools">
   <div class="wrap">
     <div class="section__head">
       <div>
-        <h2 class="display">Eight tools. All free.</h2>
+        <h2 class="display">Nine tools. All free.</h2>
         <p class="lede" style="margin-top:1rem">Each one is a small web app you run yourself. Point it at a tenant, read the grades, fix what matters.</p>
       </div>
     </div>
@@ -691,14 +747,14 @@ ${header('../', 'docs')}
       <h2 id="what">What it does</h2>
       ${p.intro.map((t) => `<p>${esc(t)}</p>`).join('\n      ')}
       ${p.flows.length ? `<h3>${esc(p.flowsTitle)}</h3>
-      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">${p.id === 'ratemyazuresubscriptions' ? 'Area' : 'Flow'}</th><th scope="col">What it covers</th></tr></thead><tbody>
+      <div class="table-scroll"><table class="tbl"><thead><tr><th scope="col">${p.flowCols ? p.flowCols[0] : p.id === 'ratemyazuresubscriptions' ? 'Area' : 'Flow'}</th><th scope="col">${p.flowCols ? p.flowCols[1] : 'What it covers'}</th></tr></thead><tbody>
         ${p.flows.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('\n        ')}
       </tbody></table></div>` : ''}
     </section>
 
     <section>
       <h2 id="how">How it works</h2>
-      <p>${p.flows.length && p.id !== 'ratemyazuresubscriptions' ? 'Each flow is' : 'The flow is'} ${['no', 'one', 'two', 'three', 'four'][p.steps.length]} steps.</p>
+      <p>${p.flows.length && !p.flowCols && p.id !== 'ratemyazuresubscriptions' ? 'Each flow is' : 'The flow is'} ${['no', 'one', 'two', 'three', 'four'][p.steps.length]} steps.</p>
       <ol class="steps">
         ${p.steps.map(([a, b]) => `<li><strong>${esc(a)}</strong>${esc(b)}</li>`).join('\n        ')}
       </ol>
@@ -723,7 +779,7 @@ ${header('../', 'docs')}
       <p>You need: ${esc(p.prereq || AZ_PREREQ)}</p>
       ${codeBlock(p.run || azRun(p.dir))}
       <p>Open <code>http://localhost:${p.port}</code>, choose what to scan, and read the grades.</p>
-      <p>No ${service} access? Click <strong>Try with sample data</strong> on the home page. The whole flow then runs on a realistic built-in estate that covers every grade band, without calling ${service}.</p>
+      <p>No ${service} access? Click <strong>Try with sample data</strong> on the home page. ${p.sampleNote || 'The whole flow then runs on a realistic built-in estate that covers every grade band'}, without calling ${service}.</p>
       <div class="warn" style="margin-top:1.25rem">
         <strong>${esc(name)} has no login of its own.</strong>
         Every visitor to the app uses the same ${cred} it was started with. Run it on your own workstation, or put it behind authentication you control. If you host it with no sign-in in front, anyone who can reach the URL can read everything that ${p.github ? 'token' : 'identity'} can.
@@ -776,7 +832,7 @@ ${header('../', 'docs')}
   <div class="wrap doc-hero__in">
     <div class="doc-hero__copy">
       <h1 class="display">Docs</h1>
-      <p class="lede">What each tool does, how it scores, how to run it and where to get it. All eight work the same way: choose a scope, read the grades, act on the fixes.</p>
+      <p class="lede">What each tool does, how it scores, how to run it and where to get it. All nine work the same way: choose a scope, read the grades, act on the fixes.</p>
     </div>
     <ol class="ladder" aria-hidden="true">
       ${bandRows.map(([g, r]) => `<li class="band--${g}"><span>${r}</span><b>${g.toUpperCase()}</b></li>`).join('')}
